@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!--
+  姓名：齐元铭 | 学号：24001010416 |
+  时间：2026-11-09 | 大模型：deepseek-flash
+
+  爱奇艺视频平台 · 数据库连接测试页
+  调用 POST /api/database/test 与 GET /api/database/status
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="齐元铭 24001010416" />
+    <meta name="description" content="爱奇艺视频平台 - 数据库连接测试" />
+    <title>数据库连接测试 | 爱奇艺视频平台</title>
+    <link rel="icon" type="image/svg+xml" href="./images/qi_logo.svg" />
+    <link rel="stylesheet" href="./css/qi_main.css" />
+    <link rel="stylesheet" href="./css/qi_database.css" />
+  </head>
+  <body>
+    <canvas id="qiCanvas" class="qi_canvas"></canvas>
+    <div class="qi_glow qi_glow--green"></div>
+    <div class="qi_glow qi_glow--cyan"></div>
+
+    <header class="qi_header">
+      <div class="qi_brand">
+        <a class="qi_brand__logo" href="./index.html" title="返回首页">iQIYI</a>
+        <span>
+          <span class="qi_brand__name">爱奇艺视频平台</span>
+          <span class="qi_brand__patent">qi · database diagnostics</span>
+        </span>
+      </div>
+      <div id="qi_user_status_box" class="qi_header__meta">正在检查状态...</div>
+      <div class="qi_header__meta"><a href="./index.html">← 返回首页</a></div>
+    </header>
+
+    <main class="qi_page">
+      <section class="qi_hero" style="padding: 30px 0 8px; border-bottom: none">
+        <p class="qi_hero__eyebrow">MYSQL CONNECTION</p>
+        <h1 class="qi_hero__title" style="font-size: clamp(28px, 4.4vw, 44px)">数据库<span>连接测试</span></h1>
+        <p class="qi_hero__desc">
+          输入 MySQL 账号密码，前端会把参数通过 <code>POST /api/database/test</code> 提交给后端，
+          由后端发起真实连接并把结果以统一 JSON 格式返回。
+        </p>
+      </section>
+
+      <section class="qi_db">
+        <!-- 左：连接表单 -->
+        <div class="qi_panel">
+          <div class="qi_panel__head">
+            <h2 class="qi_panel__title">配置连接凭据</h2>
+          </div>
+          <form id="qiDbForm" class="qi_form">
+            <div class="qi_form__row">
+              <div class="qi_form__group">
+                <label for="qiHost">主机 (Host)</label>
+                <input type="text" id="qiHost" placeholder="127.0.0.1" />
+              </div>
+              <div class="qi_form__group">
+                <label for="qiPort">端口 (Port)</label>
+                <input type="number" id="qiPort" placeholder="3306" />
+              </div>
+            </div>
+            <div class="qi_form__group">
+              <label for="qiUser">用户名 (User) *</label>
+              <input type="text" id="qiUser" placeholder="root" required />
+            </div>
+            <div class="qi_form__group">
+              <label for="qiPassword">密码 (Password) *</label>
+              <input type="password" id="qiPassword" placeholder="请输入密码" required />
+            </div>
+            <div class="qi_form__group">
+              <label for="qiDatabase">数据库 (Database)</label>
+              <input type="text" id="qiDatabase" placeholder="qi_iqiyi" />
+            </div>
+            <button id="qiSubmit" class="qi_btn qi_btn--primary" type="submit">立即测试连接</button>
+          </form>
+          <p id="qiStatus" class="qi_db__status" role="status">请填写凭据并提交。</p>
+        </div>
+
+        <!-- 右：返回详情 -->
+        <div class="qi_panel">
+          <div class="qi_panel__head">
+            <h2 class="qi_panel__title">服务端响应详情</h2>
+            <span class="qi_tag">JSON Result</span>
+          </div>
+          <div id="qiResult" class="qi_db__result">
+            <div class="qi_db__empty">暂无测试结果，请在左侧点击提交。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="qi_section">
+        <div class="qi_section__head">
+          <h2 class="qi_section__title">说明</h2>
+        </div>
+        <div class="qi_panel" style="font-size: 14px; line-height: 1.8; color: #8d99aa">
+          <p>1. 后端使用 <code>mysql2/promise</code> 进行连接，不会在后端日志中打印您的密码。</p>
+          <p>2. 如果连接成功，后端会返回数据库版本号；如果连接失败，会返回原始报错信息以便排查。</p>
+          <p>3. 数据库必须是 MySQL 8.0 或更高版本，字符集推荐 <code>utf8mb4</code>。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="qi_footer">
+      <span>© <span data-qi-year>2026</span> 齐元铭 · 24001010416 · 爱奇艺视频平台</span>
+      <span>接口：POST /api/database/test</span>
+    </footer>
+
+    <script src="./js/qi_canvas.js"></script>
+    <script src="./js/qi_database.js"></script>
+    <script src="./js/qi_auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!--
+  姓名：齐元铭 | 学号：24001010416 |
+  时间：2026-11-09 | 大模型：deepseek-flash
+
+  爱奇艺视频平台 · 首页（页面导航）
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="齐元铭 24001010416" />
+    <meta name="description" content="爱奇艺视频平台 - 齐元铭 24001010416 - 全栈课程项目首页" />
+    <title>爱奇艺视频平台 | 齐元铭 24001010416</title>
+    <link rel="icon" type="image/svg+xml" href="./images/qi_logo.svg" />
+    <link rel="stylesheet" href="./css/qi_main.css" />
+  </head>
+  <body>
+    <!-- 背景动画 -->
+    <canvas id="qiCanvas" class="qi_canvas"></canvas>
+    <div class="qi_glow qi_glow--green"></div>
+    <div class="qi_glow qi_glow--cyan"></div>
+
+    <!-- 头部 -->
+    <header class="qi_header">
+      <div class="qi_brand">
+        <span class="qi_brand__logo">iQIYI</span>
+        <span>
+          <span class="qi_brand__name">爱奇艺视频平台</span>
+          <span class="qi_brand__patent">qi · full stack project</span>
+        </span>
+      </div>
+      <div id="qi_user_status_box" class="qi_header__meta">正在检查状态...</div>
+      <div class="qi_header__meta">原生前端 · Express · MySQL</div>
+    </header>
+
+    <main class="qi_page">
+      <!-- 项目信息 -->
+      <section class="qi_hero">
+        <p class="qi_hero__eyebrow">VIBE CODING 全栈项目</p>
+        <h1 class="qi_hero__title">爱奇艺<span>视频平台</span></h1>
+        <p class="qi_hero__desc">
+          使用原生 HTML / CSS / JavaScript 构建前端，Node.js + Express 提供 RESTful 接口，
+          MySQL 负责数据持久化。不引入任何第三方库、框架与 CDN 资源。
+        </p>
+        <ul class="qi_hero__info">
+          <li><span>姓 名</span>齐元铭</li>
+          <li><span>学 号</span>24001010416</li>
+          <li><span>项目名称</span>爱奇艺视频平台</li>
+          <li><span>项目类别</span>模仿</li>
+        </ul>
+      </section>
+
+      <!-- 页面导航 -->
+      <section class="qi_section">
+        <div class="qi_section__head">
+          <h2 class="qi_section__title">页面导航</h2>
+          <span class="qi_section__hint">已完成的页面会在此处出现入口</span>
+        </div>
+
+        <div class="qi_cards">
+          <!-- 已完成页面：数据库连接测试 -->
+          <a class="qi_card" href="./database.html">
+            <span class="qi_card__index">01 / DATABASE</span>
+            <h3 class="qi_card__title">数据库连接测试</h3>
+            <p class="qi_card__desc">输入 MySQL 用户名与密码，验证数据库连接是否可用，并查看服务端返回的版本信息。</p>
+            <div class="qi_card__foot">
+              <span class="qi_tag">已完成</span>
+              <span class="qi_card__arrow">→</span>
+            </div>
+          </a>
+
+          <!-- 已完成页面：科技新闻列表 -->
+          <a class="qi_card" href="./news.html">
+            <span class="qi_card__index">02 / NEWS</span>
+            <h3 class="qi_card__title">科技新闻</h3>
+            <p class="qi_card__desc">图文列表页，数据来自 MySQL 表 qi_news，支持分类筛选、关键字搜索与分页。</p>
+            <div class="qi_card__foot">
+              <span class="qi_tag">已完成</span>
+              <span class="qi_card__arrow">→</span>
+            </div>
+          </a>
+
+          <a class="qi_card" href="./reviews.html">
+            <span class="qi_card__index">03 / REVIEWS</span>
+            <h3 class="qi_card__title">商业评论分析</h3>
+            <p class="qi_card__desc">上传 Excel 评论，由大模型识别好评、中评和差评，查看情感饼图与精选评论。</p>
+            <div class="qi_card__foot">
+              <span class="qi_tag">已完成</span>
+              <span class="qi_card__arrow">→</span>
+            </div>
+          </a>
+
+          <a class="qi_card" href="./recognition.html">
+            <span class="qi_card__index">04 / MULTIMODAL AI</span>
+            <h3 class="qi_card__title">图像与语音识别</h3>
+            <p class="qi_card__desc">识别图片内容与文字，上传或录制音频并转写为文本。</p>
+            <div class="qi_card__foot">
+              <span class="qi_tag">已完成</span>
+              <span class="qi_card__arrow">→</span>
+            </div>
+          </a>
+
+          <a class="qi_card" href="./chat.html">
+            <span class="qi_card__index">05 / AI CHAT</span>
+            <h3 class="qi_card__title">AI 聊天助手</h3>
+            <p class="qi_card__desc">通过 Supabase Edge Function 安全调用 DeepSeek V4 Flash，与 AI 进行多轮对话。</p>
+            <div class="qi_card__foot">
+              <span class="qi_tag">AI 对话</span>
+              <span class="qi_card__arrow">→</span>
+            </div>
+          </a>
+
+          <a id="qi_admin_card" class="qi_card" href="./admin.html" hidden>
+            <span class="qi_card__index">06 / ADMIN</span>
+            <h3 class="qi_card__title">后台管理</h3>
+            <p class="qi_card__desc">管理新闻、视频与用户，使用实时数据仪表盘查看内容分布。</p>
+            <div class="qi_card__foot">
+              <span class="qi_tag">管理员</span>
+              <span class="qi_card__arrow">→</span>
+            </div>
+          </a>
+
+        </div>
+      </section>
+    </main>
+
+    <footer class="qi_footer">
+      <a href="./index.html">← 返回爱奇艺首页</a>
+      <span>© 2026 齐元铭 · 24001010416 · 爱奇艺视频平台</span>
+    </footer>
+
+    <script src="./js/qi_canvas.js"></script>
+    <script src="./js/qi_index.js"></script>
+    <script src="./js/qi_auth.js"></script>
+  </body>
+</html>

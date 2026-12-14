@@ -1,0 +1,409 @@
+/* 姓名：齐元铭 | 学号：24001010416 |
+   时间：2026-12-11 | 大模型：deepseek-flash
+
+   爱奇艺影视详情页样式：详情头图、播放器占位、选集、相关推荐 */
+
+.qi_iy__detail-hero {
+  position: relative;
+  min-height: 540px;
+  overflow: hidden;
+}
+
+.qi_iy__detail-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  filter: saturate(0.9) brightness(0.58);
+}
+
+.qi_iy__detail-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(15, 15, 18, 0.96), rgba(15, 15, 18, 0.58) 48%, rgba(15, 15, 18, 0.75)),
+    linear-gradient(0deg, #0f0f12 0%, rgba(15, 15, 18, 0.1) 60%, rgba(15, 15, 18, 0.4) 100%);
+}
+
+.qi_iy__detail-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 540px;
+  max-width: 1700px;
+  margin: 0 auto;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 96px 36px 120px;
+}
+
+.qi_iy__detail-rank {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  color: #f1d083;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.qi_iy__detail-title {
+  margin: 0;
+  color: #f7f7f9;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.qi_iy__detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 12px 0 0;
+  color: #c4c4cc;
+  font-size: 13px;
+}
+
+.qi_iy__detail-rating {
+  color: #ffb84d;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.qi_iy__detail-desc {
+  max-width: 760px;
+  margin: 9px 0 0;
+  color: #d0d0d7;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.qi_iy__detail-cast {
+  margin: 7px 0 0;
+  color: #a9a9b1;
+  font-size: 12px;
+}
+
+.qi_iy__detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.qi_iy__detail-tag {
+  padding: 2px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 2px;
+  color: #d8d8df;
+  font-size: 11px;
+}
+
+.qi_iy__detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.qi_iy__detail-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1700px;
+  margin: -86px auto 0;
+  padding: 0 36px;
+}
+
+.qi_iy__detail-player {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  background: var(--qi-iy-panel);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.qi_iy__player-stage {
+  position: relative;
+  min-height: 390px;
+  overflow: hidden;
+  background: #101014;
+}
+
+.qi_iy__player-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.72);
+}
+
+.qi_iy__player-stage::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.55));
+  content: "";
+}
+
+.qi_iy__player-play {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: 74px;
+  height: 74px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(0, 193, 90, 0.82);
+  color: #04240f;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.qi_iy__player-play:hover {
+  background: var(--qi-iy-green-bright);
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.qi_iy__player-play .qi_iy__icon {
+  width: 28px;
+  height: 28px;
+}
+
+.qi_iy__player-caption {
+  position: absolute;
+  z-index: 2;
+  right: 16px;
+  bottom: 14px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #e6e6eb;
+  font-size: 12px;
+}
+
+.qi_iy__episode-panel {
+  min-width: 0;
+  padding: 20px;
+  border-left: 1px solid var(--qi-iy-line);
+}
+
+.qi_iy__episode-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.qi_iy__episode-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.qi_iy__episode-count {
+  color: #85858d;
+  font-size: 11px;
+}
+
+.qi_iy__episode-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.qi_iy__episode-btn {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  color: #c3c3ca;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.qi_iy__episode-btn:hover {
+  border-color: rgba(0, 193, 90, 0.45);
+  color: var(--qi-iy-green-bright);
+}
+
+.qi_iy__episode-btn.qi_iy__is-active {
+  border-color: var(--qi-iy-green);
+  background: rgba(0, 193, 90, 0.12);
+  color: var(--qi-iy-green-bright);
+  font-weight: 700;
+}
+
+.qi_iy__episode-note {
+  margin: 12px 0 0;
+  color: #777780;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.qi_iy__detail-section {
+  padding: 30px 0 4px;
+}
+
+.qi_iy__detail-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.qi_iy__detail-section-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.qi_iy__detail-section-note {
+  color: #85858d;
+  font-size: 12px;
+}
+
+.qi_iy__detail-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 17px 15px;
+}
+
+.qi_iy__detail-grid .qi_iy__card-title {
+  margin-top: 8px;
+}
+
+@media (max-width: 1420px) {
+  .qi_iy__detail-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1200px) {
+  .qi_iy__detail-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .qi_iy__detail-inner {
+    padding: 88px 22px 110px;
+  }
+
+  .qi_iy__detail-content {
+    padding: 0 20px;
+  }
+
+  .qi_iy__detail-title {
+    font-size: 34px;
+  }
+
+  .qi_iy__detail-player {
+    grid-template-columns: 1fr;
+  }
+
+  .qi_iy__episode-panel {
+    border-top: 1px solid var(--qi-iy-line);
+    border-left: 0;
+  }
+
+  .qi_iy__player-stage {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 760px) {
+  .qi_iy__detail-hero {
+    min-height: 430px;
+  }
+
+  .qi_iy__detail-inner {
+    min-height: 430px;
+    padding: 76px 14px 100px;
+  }
+
+  .qi_iy__detail-title {
+    font-size: 28px;
+  }
+
+  .qi_iy__detail-desc {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 11px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .qi_iy__detail-meta {
+    gap: 6px 10px;
+    font-size: 11px;
+  }
+
+  .qi_iy__detail-rating {
+    font-size: 16px;
+  }
+
+  .qi_iy__detail-actions {
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .qi_iy__detail-content {
+    margin-top: -70px;
+    padding: 0 14px;
+  }
+
+  .qi_iy__player-stage {
+    min-height: 210px;
+  }
+
+  .qi_iy__player-play {
+    width: 56px;
+    height: 56px;
+  }
+
+  .qi_iy__episode-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .qi_iy__episode-btn {
+    font-size: 11px;
+  }
+
+  .qi_iy__detail-section-title {
+    font-size: 18px;
+  }
+
+  .qi_iy__detail-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 9px;
+  }
+
+  .qi_iy__detail-grid .qi_iy__card-desc,
+  .qi_iy__detail-grid .qi_iy__card-tags {
+    display: none;
+  }
+
+  .qi_iy__detail-grid .qi_iy__card-title {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .qi_iy__detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
