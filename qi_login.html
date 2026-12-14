@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    姓名：齐元铭 | 学号：24001010416 |
+    时间：2026-11-19 | 大模型：Gemini-3-Flash-Preview
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 | 齐元铭视频平台</title>
+  <link rel="stylesheet" href="css/qi_auth.css">
+</head>
+<body>
+  <div class="qi_auth_container">
+    <div class="qi_auth_title">登录账号</div>
+    <form id="qi_login_form">
+      <div class="qi_form_group">
+        <label class="qi_label">用户名</label>
+        <input type="text" id="qi_username" class="qi_input" placeholder="请输入用户名" required>
+      </div>
+      <div class="qi_form_group">
+        <label class="qi_label">密码</label>
+        <input type="password" id="qi_password" class="qi_input" placeholder="请输入密码" required>
+      </div>
+      <!-- 图形验证码（高阶功能：图形验证码） -->
+      <div class="qi_form_group">
+        <label class="qi_label">验证码</label>
+        <div class="qi_captcha_container">
+          <input type="text" id="qi_captcha" class="qi_input" placeholder="请输入验证码" required>
+          <div id="qi_captcha_box" style="background: #2a2e3f; padding: 10px; border-radius: 4px; cursor: pointer; color: #00c15a; font-weight: bold; user-select: none;">
+            <!-- 这里由 JS 生成简单的数学验证码 -->
+            1 + 1 = ?
+          </div>
+        </div>
+        <div id="qi_captcha_err" class="qi_error_msg">验证码错误</div>
+      </div>
+      <button type="submit" id="qi_submit_btn" class="qi_btn">立即登录</button>
+    </form>
+    <div class="qi_auth_links">
+      还没有账号？<a href="qi_register.html" class="qi_auth_link">立即注册</a>
+    </div>
+    <div class="qi_demo_account">演示账号：qym / 123456</div>
+  </div>
+
+  <script src="js/qi_auth.js"></script>
+  <script>
+    let qi_answer = 0;
+    function generateCaptcha() {
+      const a = Math.floor(Math.random() * 10);
+      const b = Math.floor(Math.random() * 10);
+      qi_answer = a + b;
+      document.getElementById('qi_captcha_box').innerText = `${a} + ${b} = ?`;
+    }
+    generateCaptcha();
+    document.getElementById('qi_captcha_box').addEventListener('click', generateCaptcha);
+
+    document.getElementById('qi_login_form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const qi_username = document.getElementById('qi_username').value.trim();
+      const qi_password = document.getElementById('qi_password').value;
+      const qi_captcha = document.getElementById('qi_captcha').value.trim();
+
+      if (parseInt(qi_captcha) !== qi_answer) {
+        document.getElementById('qi_captcha_err').style.display = 'block';
+        generateCaptcha();
+        return;
+      } else {
+        document.getElementById('qi_captcha_err').style.display = 'none';
+      }
+
+      const btn = document.getElementById('qi_submit_btn');
+      btn.disabled = true;
+      btn.innerText = '登录中...';
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ qi_username, qi_password })
+        });
+        const data = await res.json();
+        if (data.code === 0) {
+          alert('登录成功！');
+          window.location.href = data.data.qi_role === 'admin' ? 'admin.html' : 'index.html';
+        } else {
+          alert('登录失败：' + data.msg);
+          generateCaptcha();
+        }
+      } catch (err) {
+        console.error(err);
+        alert('系统错误，请稍后再试');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '立即登录';
+      }
+    });
+  </script>
+</body>
+</html>

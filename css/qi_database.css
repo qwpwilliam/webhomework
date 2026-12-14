@@ -1,0 +1,310 @@
+/* 姓名：齐元铭 | 学号：24001010416 |
+   时间：2026-11-09 | 大模型：deepseek-flash
+
+   数据库连接测试页样式（类名统一 qi_ 前缀） */
+
+.qi_db {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 22px;
+  padding-top: 34px;
+}
+
+@media (max-width: 900px) {
+  .qi_db {
+    grid-template-columns: 1fr;
+  }
+}
+
+.qi_panel {
+  position: relative;
+  padding: 26px;
+  border: 1px solid var(--qi-line);
+  border-radius: var(--qi-radius);
+  background: var(--qi-card);
+  box-shadow: var(--qi-shadow);
+  backdrop-filter: blur(12px);
+}
+
+.qi_panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.qi_panel__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.qi_panel__sub {
+  margin: -12px 0 22px;
+  font-size: 12px;
+  color: var(--qi-muted);
+  line-height: 1.6;
+}
+
+/* ---------- 表单 ---------- */
+.qi_form {
+  display: grid;
+  gap: 16px;
+}
+
+.qi_form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 520px) {
+  .qi_form__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.qi_field {
+  display: grid;
+  gap: 7px;
+}
+
+.qi_field__label {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--qi-muted);
+}
+
+.qi_field__label em {
+  font-style: normal;
+  color: var(--qi-green-bright);
+  margin-left: 4px;
+}
+
+.qi_input {
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--qi-text);
+  font-size: 14px;
+  font-family: inherit;
+  border: 1px solid var(--qi-line);
+  border-radius: 12px;
+  background: rgba(6, 9, 14, 0.75);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.qi_input::placeholder {
+  color: #5d6773;
+}
+
+.qi_input:focus {
+  border-color: rgba(0, 193, 90, 0.65);
+  box-shadow: 0 0 0 3px rgba(0, 193, 90, 0.16);
+}
+
+.qi_inputwrap {
+  position: relative;
+}
+
+.qi_inputwrap .qi_input {
+  padding-right: 62px;
+}
+
+.qi_eye {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--qi-muted);
+  border: 1px solid var(--qi-line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.qi_eye:hover {
+  color: var(--qi-green-bright);
+  border-color: rgba(0, 193, 90, 0.45);
+}
+
+.qi_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.qi_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 600;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.qi_btn--primary {
+  color: #04140a;
+  background: linear-gradient(135deg, var(--qi-green-bright), var(--qi-green));
+  box-shadow: 0 12px 28px rgba(0, 193, 90, 0.3);
+}
+
+.qi_btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px rgba(0, 193, 90, 0.4);
+}
+
+.qi_btn--ghost {
+  color: var(--qi-text);
+  border-color: var(--qi-line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.qi_btn--ghost:hover {
+  border-color: rgba(0, 193, 90, 0.45);
+  color: var(--qi-green-bright);
+}
+
+.qi_btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- 结果面板 ---------- */
+.qi_result {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 260px;
+}
+
+.qi_state {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--qi-line);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.qi_state__dot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: #6b7684;
+}
+
+.qi_state--loading .qi_state__dot {
+  background: var(--qi-cyan);
+  box-shadow: 0 0 0 0 rgba(53, 208, 224, 0.6);
+  animation: qi_pulse 1.2s ease-out infinite;
+}
+
+.qi_state--success {
+  border-color: rgba(0, 193, 90, 0.4);
+  background: rgba(0, 193, 90, 0.08);
+}
+
+.qi_state--success .qi_state__dot {
+  background: var(--qi-green-bright);
+  box-shadow: 0 0 14px rgba(0, 193, 90, 0.9);
+}
+
+.qi_state--error {
+  border-color: rgba(255, 90, 90, 0.4);
+  background: rgba(255, 90, 90, 0.08);
+}
+
+.qi_state--error .qi_state__dot {
+  background: #ff6b6b;
+  box-shadow: 0 0 14px rgba(255, 107, 107, 0.8);
+}
+
+.qi_state__text {
+  margin: 0;
+  word-break: break-word;
+}
+
+.qi_state__text strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 14px;
+}
+
+@keyframes qi_pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(53, 208, 224, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(53, 208, 224, 0);
+  }
+}
+
+.qi_detail {
+  display: grid;
+  gap: 10px;
+}
+
+.qi_detail:empty {
+  display: none;
+}
+
+.qi_detail__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 14px;
+  border: 1px dashed var(--qi-line);
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.qi_detail__key {
+  flex: 0 0 auto;
+  color: var(--qi-muted);
+  letter-spacing: 1px;
+}
+
+.qi_detail__val {
+  text-align: right;
+  word-break: break-all;
+  font-weight: 600;
+}
+
+.qi_hint {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--qi-muted);
+  border-left: 3px solid rgba(0, 193, 90, 0.5);
+  border-radius: 0 10px 10px 0;
+  background: rgba(0, 193, 90, 0.05);
+}
+
+.qi_hint code {
+  padding: 1px 6px;
+  font-size: 12px;
+  color: var(--qi-green-bright);
+  border-radius: 6px;
+  background: rgba(0, 193, 90, 0.12);
+}

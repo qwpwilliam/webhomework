@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!--
+  姓名：齐元铭 | 学号：24001010416 |
+  时间：2026-11-19 | 大模型：Copilot SDK
+
+  新闻、视频与用户管理及数据仪表盘
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="齐元铭 24001010416" />
+    <meta name="description" content="管理新闻、视频与用户，查看由 MySQL 数据生成的内容仪表盘。" />
+    <title>内容管理后台 | 爱奇艺视频平台</title>
+    <link rel="icon" type="image/svg+xml" href="./images/qi_logo.svg" />
+    <link rel="stylesheet" href="./css/qi_main.css" />
+    <link rel="stylesheet" href="./css/qi_admin.css" />
+  </head>
+  <body>
+    <canvas id="qiCanvas" class="qi_canvas"></canvas>
+    <div class="qi_glow qi_glow--green"></div>
+    <div class="qi_glow qi_glow--cyan"></div>
+
+    <header class="qi_header">
+      <div class="qi_brand">
+        <a class="qi_brand__logo" href="./index.html" title="返回首页">iQIYI</a>
+        <span>
+          <span class="qi_brand__name">爱奇艺视频平台</span>
+          <span class="qi_brand__patent">qi · admin console</span>
+        </span>
+      </div>
+      <div class="qi_admin__headerActions">
+        <span id="qiAdminIdentity" class="qi_admin__identity">正在验证管理员...</span>
+        <a class="qi_admin__homeLink" href="./index.html">返回首页</a>
+        <button id="qiAdminLogout" class="qi_admin__logout" type="button">退出登录</button>
+      </div>
+    </header>
+
+    <main class="qi_page qi_admin">
+      <section class="qi_admin__hero">
+        <div>
+          <p class="qi_hero__eyebrow">CONTENT & DATA MANAGEMENT</p>
+          <h1 class="qi_hero__title">运营管理<span>控制台</span></h1>
+          <p class="qi_admin__subtitle">数据来自当前 MySQL 数据库；管理接口要求管理员登录。</p>
+        </div>
+        <button id="qiAdminRefresh" class="qi_admin__secondary" type="button">↻ 刷新数据</button>
+      </section>
+
+      <section class="qi_admin__dashboard" aria-labelledby="qiDashboardTitle">
+        <div class="qi_admin__sectionHead">
+          <div>
+            <p class="qi_admin__eyebrow">LIVE DATABASE</p>
+            <h2 id="qiDashboardTitle">数据仪表盘</h2>
+          </div>
+          <span id="qiDashboardUpdated" class="qi_admin__muted">等待加载</span>
+        </div>
+        <div id="qiAdminMetrics" class="qi_admin__metrics"></div>
+        <div class="qi_admin__charts">
+          <article class="qi_admin__chartPanel">
+            <div class="qi_admin__chartTitle">
+              <h3>新闻分类分布</h3>
+              <span>新闻数据库实时统计</span>
+            </div>
+            <div id="qiNewsChart" class="qi_admin__bars"></div>
+          </article>
+          <article class="qi_admin__chartPanel">
+            <div class="qi_admin__chartTitle">
+              <h3>视频分类分布</h3>
+              <span>视频数据库实时统计</span>
+            </div>
+            <div id="qiVideoChart" class="qi_admin__bars"></div>
+          </article>
+        </div>
+        <article class="qi_admin__latest">
+          <div class="qi_admin__chartTitle">
+            <h3>最近发布的新闻</h3>
+            <span>按发布时间排序</span>
+          </div>
+          <div class="qi_admin__latestWrap">
+            <table class="qi_admin__table">
+              <thead><tr><th>标题</th><th>分类</th><th>发布时间</th></tr></thead>
+              <tbody id="qiLatestNews"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="qi_admin__management" aria-labelledby="qiManagementTitle">
+        <div class="qi_admin__sectionHead">
+          <div>
+            <p class="qi_admin__eyebrow">ENTITY MANAGEMENT</p>
+            <h2 id="qiManagementTitle">实体管理</h2>
+          </div>
+          <span id="qiAdminMessage" class="qi_admin__message" role="status"></span>
+        </div>
+
+        <div class="qi_admin__toolbar">
+          <div id="qiEntityTabs" class="qi_admin__tabs" role="tablist">
+            <button class="qi_admin__tab qi_admin__tab--active" data-entity="news" role="tab" aria-selected="true" type="button">新闻</button>
+            <button class="qi_admin__tab" data-entity="videos" role="tab" aria-selected="false" type="button">视频</button>
+            <button class="qi_admin__tab" data-entity="users" role="tab" aria-selected="false" type="button">用户</button>
+          </div>
+          <form id="qiAdminSearchForm" class="qi_admin__search">
+            <label class="qi_admin__searchLabel" for="qiAdminKeyword">搜索当前实体</label>
+            <input id="qiAdminKeyword" class="qi_admin__searchInput" type="search" maxlength="100" placeholder="输入关键词..." />
+            <button class="qi_admin__secondary" type="submit">搜索</button>
+            <button id="qiAdminClearSearch" class="qi_admin__clear" type="button">清除</button>
+          </form>
+          <button id="qiAdminCreate" class="qi_admin__primary" type="button">＋ 新建新闻</button>
+        </div>
+
+        <div class="qi_admin__tablePanel">
+          <div id="qiAdminListSummary" class="qi_admin__listSummary">正在加载...</div>
+          <div class="qi_admin__tableWrap">
+            <table class="qi_admin__table">
+              <thead id="qiAdminTableHead"></thead>
+              <tbody id="qiAdminTableBody"></tbody>
+            </table>
+          </div>
+          <div class="qi_admin__pagination">
+            <span id="qiAdminPageInfo" class="qi_admin__muted"></span>
+            <div>
+              <button id="qiAdminPrevious" class="qi_admin__pageButton" type="button">上一页</button>
+              <button id="qiAdminNext" class="qi_admin__pageButton" type="button">下一页</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="qiAdminDialog" class="qi_admin__dialog" hidden>
+      <div class="qi_admin__dialogBackdrop" data-close-dialog></div>
+      <section class="qi_admin__dialogCard" role="dialog" aria-modal="true" aria-labelledby="qiAdminDialogTitle">
+        <div class="qi_admin__dialogHead">
+          <div>
+            <p id="qiAdminDialogEyebrow" class="qi_admin__eyebrow">RECORD DETAIL</p>
+            <h2 id="qiAdminDialogTitle">记录详情</h2>
+          </div>
+          <button id="qiAdminDialogClose" class="qi_admin__dialogClose" type="button" aria-label="关闭">×</button>
+        </div>
+        <form id="qiAdminRecordForm" class="qi_admin__recordForm">
+          <div id="qiAdminFields" class="qi_admin__fields"></div>
+          <div id="qiAdminFormError" class="qi_admin__formError" role="alert"></div>
+          <div class="qi_admin__dialogActions">
+            <button class="qi_admin__clear" data-close-dialog type="button">取消</button>
+            <button id="qiAdminSave" class="qi_admin__primary" type="submit">保存</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <footer class="qi_footer">
+      <span>© <span data-qi-year>2026</span> 齐元铭 · 24001010416 · 爱奇艺视频平台</span>
+      <span>管理接口：/api/admin · 管理员 Session 鉴权</span>
+    </footer>
+
+    <script src="./js/qi_canvas.js"></script>
+    <script src="./js/qi_admin.js"></script>
+  </body>
+</html>

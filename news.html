@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!--
+  姓名：齐元铭 | 学号：24001010416 |
+  时间：2026-11-09 | 大模型：deepseek-flash
+
+  爱奇艺视频平台 · 科技新闻列表页
+  数据来源：GET /api/news（MySQL 表 qi_news）
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="齐元铭 24001010416" />
+    <meta name="description" content="爱奇艺视频平台 - 科技新闻列表（数据来自 MySQL qi_news 表）" />
+    <title>科技新闻 | 爱奇艺视频平台</title>
+    <link rel="icon" type="image/svg+xml" href="./images/qi_logo.svg" />
+    <link rel="stylesheet" href="./css/qi_main.css" />
+    <link rel="stylesheet" href="./css/qi_news.css" />
+  </head>
+  <body>
+    <canvas id="qiCanvas" class="qi_canvas"></canvas>
+    <div class="qi_glow qi_glow--green"></div>
+    <div class="qi_glow qi_glow--cyan"></div>
+
+    <header class="qi_header">
+      <div class="qi_brand">
+        <a class="qi_brand__logo" href="./index.html" title="返回首页">iQIYI</a>
+        <span>
+          <span class="qi_brand__name">爱奇艺视频平台</span>
+          <span class="qi_brand__patent">qi · tech news</span>
+        </span>
+      </div>
+      <div id="qi_user_status_box" class="qi_header__meta">正在检查状态...</div>
+      <div class="qi_header__meta">
+        <a href="./index.html" style="color: inherit; text-decoration: none">← 返回首页</a>
+      </div>
+    </header>
+
+    <main class="qi_page">
+      <section class="qi_hero" style="padding: 30px 0 0; border-bottom: none">
+        <p class="qi_hero__eyebrow">TECH NEWS</p>
+        <h1 class="qi_hero__title" style="font-size: clamp(30px, 4.6vw, 48px)">科技<span>新闻</span></h1>
+        <p class="qi_hero__desc">
+          图文列表数据全部来自 MySQL 数据表 <code>qi_news</code>，由后端 <code>GET /api/news</code> 分页返回；
+          页面顶部与卡片底部均给出对应的接口链接，可点击查看原始 JSON。
+        </p>
+
+        <!-- 后端接口链接 -->
+        <div class="qi_api">
+          <span class="qi_api__label">后端接口</span>
+          <code class="qi_api__url" id="qiApiUrl">GET /api/news?page=1&amp;pageSize=9</code>
+        </div>
+      </section>
+
+      <!-- 过滤器 -->
+      <nav class="qi_filter">
+        <div class="qi_filter__inner">
+          <div class="qi_filter__group">
+            <span class="qi_filter__label">分类：</span>
+            <div class="qi_filter__tags" id="qiCategoryList">
+              <button class="qi_tag qi_tag--active" data-category="">全部</button>
+            </div>
+          </div>
+          <div class="qi_filter__group">
+            <span class="qi_filter__label">搜索：</span>
+            <div class="qi_search">
+              <input type="text" id="qiKeyword" placeholder="搜索新闻标题..." />
+              <button id="qiSearchBtn">🔍</button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- 新闻网格 -->
+      <div class="qi_news_grid" id="qiNewsGrid">
+        <!-- 由 JS 动态渲染 -->
+      </div>
+
+      <!-- 分页 -->
+      <div class="qi_pagination" id="qiPagination">
+        <!-- 由 JS 动态渲染 -->
+      </div>
+    </main>
+
+    <footer class="qi_footer">
+      <span>© 2026 齐元铭 · 24001010416 · 爱奇艺视频平台</span>
+    </footer>
+
+    <script src="./js/qi_canvas.js"></script>
+    <script src="./js/qi_news.js"></script>
+    <script src="./js/qi_auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+<!--
+  姓名：齐元铭 | 学号：24001010416 |
+  时间：2026-11-09 | 大模型：deepseek-flash
+
+  站点图标（内联矢量图，无外部依赖）
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="qiLogoGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22e884" />
+      <stop offset="100%" stop-color="#00c15a" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#qiLogoGradient)" />
+  <path d="M26 19.5 L26 44.5 L46 32 Z" fill="#05210f" />
+</svg>

@@ -1,0 +1,578 @@
+/* 姓名：齐元铭 | 学号：24001010416 |
+   时间：2026-11-19 | 大模型：Copilot SDK
+
+   后台管理与实时仪表盘样式 */
+
+.qi_admin {
+  padding-top: 20px;
+}
+
+.qi_admin__headerActions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.qi_admin__identity,
+.qi_admin__homeLink,
+.qi_admin__logout {
+  color: var(--qi-muted);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.qi_admin__homeLink:hover {
+  color: var(--qi-green-bright);
+}
+
+.qi_admin__logout,
+.qi_admin__secondary,
+.qi_admin__primary,
+.qi_admin__clear,
+.qi_admin__pageButton,
+.qi_admin__dialogClose,
+.qi_admin__action {
+  border: 1px solid var(--qi-line);
+  border-radius: 9px;
+  color: var(--qi-text);
+  background: rgba(255, 255, 255, 0.045);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.qi_admin__logout {
+  padding: 8px 12px;
+}
+
+.qi_admin__logout:hover,
+.qi_admin__secondary:hover,
+.qi_admin__clear:hover,
+.qi_admin__pageButton:hover,
+.qi_admin__action:hover {
+  border-color: rgba(53, 208, 224, 0.4);
+  background: rgba(53, 208, 224, 0.08);
+}
+
+.qi_admin__hero,
+.qi_admin__sectionHead,
+.qi_admin__toolbar,
+.qi_admin__chartTitle,
+.qi_admin__pagination,
+.qi_admin__dialogHead,
+.qi_admin__dialogActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.qi_admin__hero {
+  padding: 15px 0 25px;
+  border-bottom: 1px solid var(--qi-line);
+}
+
+.qi_admin__hero .qi_hero__eyebrow {
+  margin-bottom: 10px;
+}
+
+.qi_admin__hero .qi_hero__title {
+  font-size: clamp(30px, 5vw, 46px);
+}
+
+.qi_admin__subtitle,
+.qi_admin__muted {
+  color: var(--qi-muted);
+  font-size: 12px;
+}
+
+.qi_admin__subtitle {
+  margin: 8px 0 0;
+}
+
+.qi_admin__eyebrow {
+  margin: 0 0 5px;
+  color: var(--qi-green-bright);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.qi_admin__secondary,
+.qi_admin__primary,
+.qi_admin__clear,
+.qi_admin__pageButton {
+  min-height: 36px;
+  padding: 7px 12px;
+  white-space: nowrap;
+}
+
+.qi_admin__primary {
+  border-color: rgba(0, 193, 90, 0.4);
+  color: #04140a;
+  background: linear-gradient(135deg, var(--qi-green-bright), var(--qi-green));
+  font-weight: 700;
+}
+
+.qi_admin__primary:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #39ef98, #00a84e);
+}
+
+.qi_admin__dashboard,
+.qi_admin__management {
+  padding-top: 28px;
+}
+
+.qi_admin__sectionHead {
+  margin-bottom: 16px;
+}
+
+.qi_admin__sectionHead h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.qi_admin__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.qi_admin__metric,
+.qi_admin__chartPanel,
+.qi_admin__latest,
+.qi_admin__tablePanel {
+  border: 1px solid var(--qi-line);
+  border-radius: 14px;
+  background: var(--qi-card);
+  box-shadow: var(--qi-shadow);
+  backdrop-filter: blur(12px);
+}
+
+.qi_admin__metric {
+  padding: 17px 19px;
+}
+
+.qi_admin__metricLabel {
+  color: var(--qi-muted);
+  font-size: 12px;
+}
+
+.qi_admin__metricValue {
+  display: block;
+  margin-top: 5px;
+  color: var(--qi-green-bright);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.qi_admin__charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.qi_admin__chartPanel,
+.qi_admin__latest {
+  min-width: 0;
+  padding: 18px;
+}
+
+.qi_admin__chartTitle {
+  align-items: baseline;
+  margin-bottom: 15px;
+}
+
+.qi_admin__chartTitle h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.qi_admin__chartTitle span {
+  color: var(--qi-muted);
+  font-size: 10px;
+}
+
+.qi_admin__bars {
+  display: grid;
+  gap: 11px;
+  min-height: 106px;
+  align-content: start;
+}
+
+.qi_admin__barRow {
+  display: grid;
+  grid-template-columns: minmax(55px, 0.7fr) minmax(70px, 2fr) 32px;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+}
+
+.qi_admin__barLabel {
+  overflow: hidden;
+  color: var(--qi-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qi_admin__barTrack {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.qi_admin__bar {
+  height: 100%;
+  min-width: 2px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--qi-green), var(--qi-cyan));
+  transition: width 0.35s ease;
+}
+
+.qi_admin__barCount {
+  color: var(--qi-text);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.qi_admin__latest {
+  margin-top: 14px;
+}
+
+.qi_admin__toolbar {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin-bottom: 12px;
+}
+
+.qi_admin__tabs {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--qi-line);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.qi_admin__tab {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--qi-muted);
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.qi_admin__tab--active {
+  color: var(--qi-green-bright);
+  background: rgba(0, 193, 90, 0.12);
+}
+
+.qi_admin__search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 7px;
+  min-width: min(100%, 290px);
+}
+
+.qi_admin__searchLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.qi_admin__searchInput,
+.qi_admin__field input,
+.qi_admin__field textarea,
+.qi_admin__field select {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px solid var(--qi-line);
+  border-radius: 8px;
+  outline: none;
+  color: var(--qi-text);
+  background: rgba(3, 5, 9, 0.55);
+  font: inherit;
+  font-size: 12px;
+}
+
+.qi_admin__searchInput:focus,
+.qi_admin__field input:focus,
+.qi_admin__field textarea:focus,
+.qi_admin__field select:focus {
+  border-color: rgba(0, 193, 90, 0.6);
+  box-shadow: 0 0 0 2px rgba(0, 193, 90, 0.1);
+}
+
+.qi_admin__clear {
+  color: var(--qi-muted);
+}
+
+.qi_admin__tablePanel {
+  overflow: hidden;
+}
+
+.qi_admin__listSummary {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--qi-line);
+  color: var(--qi-muted);
+  font-size: 11px;
+}
+
+.qi_admin__tableWrap,
+.qi_admin__latestWrap {
+  width: 100%;
+  overflow: auto;
+}
+
+.qi_admin__table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 11px;
+}
+
+.qi_admin__table th,
+.qi_admin__table td {
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--qi-line);
+  vertical-align: top;
+}
+
+.qi_admin__table th {
+  color: var(--qi-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.qi_admin__table td {
+  max-width: 290px;
+  color: var(--qi-text);
+  overflow-wrap: anywhere;
+}
+
+.qi_admin__empty {
+  padding: 24px !important;
+  color: var(--qi-muted) !important;
+  text-align: center;
+}
+
+.qi_admin__actions {
+  display: flex;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.qi_admin__action {
+  padding: 5px 8px;
+  color: var(--qi-cyan);
+  font-size: 10px;
+}
+
+.qi_admin__action--delete {
+  color: #ff858a;
+}
+
+.qi_admin__pagination {
+  padding: 11px 14px;
+}
+
+.qi_admin__pagination > div {
+  display: flex;
+  gap: 6px;
+}
+
+.qi_admin__pageButton:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.qi_admin__message {
+  min-height: 18px;
+  color: var(--qi-green-bright);
+  font-size: 12px;
+}
+
+.qi_admin__message--error,
+.qi_admin__formError {
+  color: #ff858a;
+}
+
+.qi_admin__dialog[hidden] {
+  display: none;
+}
+
+.qi_admin__dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.qi_admin__dialogBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(5px);
+}
+
+.qi_admin__dialogCard {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(720px, 100%);
+  max-height: min(86vh, 820px);
+  flex-direction: column;
+  padding: 21px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 17px;
+  background: #10151c;
+  box-shadow: var(--qi-shadow);
+}
+
+.qi_admin__dialogHead {
+  flex: 0 0 auto;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--qi-line);
+}
+
+.qi_admin__dialogHead h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.qi_admin__dialogClose {
+  width: 34px;
+  height: 34px;
+  color: var(--qi-muted);
+  font-size: 22px;
+}
+
+.qi_admin__recordForm {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.qi_admin__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 15px 0;
+  overflow: auto;
+}
+
+.qi_admin__field {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  color: var(--qi-muted);
+  font-size: 11px;
+}
+
+.qi_admin__field--wide {
+  grid-column: 1 / -1;
+}
+
+.qi_admin__field textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.qi_admin__field input[type="checkbox"] {
+  width: 18px;
+  min-height: 18px;
+  accent-color: var(--qi-green);
+}
+
+.qi_admin__field select option {
+  color: var(--qi-text);
+  background: #10151c;
+}
+
+.qi_admin__formError {
+  min-height: 17px;
+  font-size: 11px;
+}
+
+.qi_admin__dialogActions {
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--qi-line);
+}
+
+.qi_admin__dialogActions[hidden] {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .qi_admin__charts {
+    grid-template-columns: 1fr;
+  }
+
+  .qi_admin__toolbar {
+    align-items: stretch;
+  }
+
+  .qi_admin__search {
+    order: 2;
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .qi_admin__headerActions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .qi_admin__identity {
+    display: none;
+  }
+
+  .qi_admin__metrics {
+    gap: 7px;
+  }
+
+  .qi_admin__metric {
+    padding: 12px;
+  }
+
+  .qi_admin__metricValue {
+    font-size: 22px;
+  }
+
+  .qi_admin__sectionHead,
+  .qi_admin__chartTitle {
+    align-items: flex-start;
+  }
+
+  .qi_admin__chartTitle {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .qi_admin__fields {
+    grid-template-columns: 1fr;
+  }
+
+  .qi_admin__field--wide {
+    grid-column: auto;
+  }
+}

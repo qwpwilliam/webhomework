@@ -1,0 +1,262 @@
+/* 姓名：齐元铭 | 学号：24001010416 |
+   时间：2026-11-30 | 大模型：Copilot SDK
+
+   Supabase AI 聊天页面样式 */
+
+.qi_chat__brand {
+  color: inherit;
+  text-decoration: none;
+}
+
+.qi_chat {
+  position: relative;
+  z-index: 1;
+  width: min(940px, calc(100% - 32px));
+  margin: 34px auto 60px;
+}
+
+.qi_chat__panel {
+  display: flex;
+  min-height: min(760px, calc(100vh - 150px));
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--qi-line);
+  border-radius: 22px;
+  background: rgba(10, 14, 21, 0.88);
+  box-shadow: var(--qi-shadow);
+  backdrop-filter: blur(18px);
+}
+
+.qi_chat__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px 30px 22px;
+  border-bottom: 1px solid var(--qi-line);
+}
+
+.qi_chat__eyebrow {
+  margin: 0 0 5px;
+  color: var(--qi-green-bright);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.qi_chat__heading h1 {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 32px);
+  line-height: 1.25;
+}
+
+.qi_chat__subtitle {
+  margin: 7px 0 0;
+  color: var(--qi-muted);
+  font-size: 13px;
+}
+
+.qi_chat__back {
+  flex: 0 0 auto;
+  color: var(--qi-muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.qi_chat__back:hover {
+  color: var(--qi-green-bright);
+}
+
+.qi_chat__messages {
+  display: flex;
+  min-height: 320px;
+  flex: 1;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+  padding: 26px 30px;
+}
+
+.qi_chat__welcome,
+.qi_chat__message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.qi_chat__welcome p,
+.qi_chat__bubble {
+  max-width: min(78%, 680px);
+  margin: 0;
+  padding: 13px 16px;
+  border: 1px solid var(--qi-line);
+  border-radius: 4px 16px 16px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--qi-text);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.qi_chat__avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border: 1px solid rgba(34, 232, 132, 0.3);
+  border-radius: 12px;
+  background: rgba(0, 193, 90, 0.12);
+  color: var(--qi-green-bright);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.qi_chat__message--user {
+  justify-content: flex-end;
+}
+
+.qi_chat__message--user .qi_chat__bubble {
+  border-color: rgba(34, 232, 132, 0.22);
+  border-radius: 16px 4px 16px 16px;
+  background: rgba(0, 193, 90, 0.12);
+}
+
+.qi_chat__message--assistant .qi_chat__bubble {
+  max-width: min(78%, 680px);
+}
+
+.qi_chat__message--pending .qi_chat__bubble {
+  color: var(--qi-muted);
+}
+
+.qi_chat__notice {
+  margin: 0 30px 12px;
+  color: #ff9a9a;
+  font-size: 13px;
+}
+
+.qi_chat__suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 30px 18px;
+}
+
+.qi_chat__suggestion {
+  border: 1px solid var(--qi-line);
+  border-radius: 999px;
+  padding: 7px 12px;
+  background: transparent;
+  color: var(--qi-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.qi_chat__suggestion:hover {
+  border-color: rgba(34, 232, 132, 0.42);
+  color: var(--qi-green-bright);
+}
+
+.qi_chat__form {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 0 30px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.qi_chat__input {
+  width: 100%;
+  min-height: 42px;
+  max-height: 150px;
+  resize: vertical;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--qi-text);
+  font: inherit;
+}
+
+.qi_chat__input::placeholder {
+  color: #778393;
+}
+
+.qi_chat__send {
+  min-width: 76px;
+  height: 40px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--qi-green);
+  color: #04120a;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.qi_chat__send:hover:not(:disabled) {
+  background: var(--qi-green-bright);
+}
+
+.qi_chat__send:disabled,
+.qi_chat__input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.qi_chat__footnote {
+  margin: 10px 30px 20px;
+  color: #788493;
+  font-size: 11px;
+  text-align: center;
+}
+
+.qi_chat__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .qi_chat {
+    width: calc(100% - 20px);
+    margin: 18px auto 32px;
+  }
+
+  .qi_chat__panel {
+    min-height: calc(100vh - 110px);
+  }
+
+  .qi_chat__heading {
+    padding: 22px 18px 18px;
+  }
+
+  .qi_chat__messages {
+    padding: 20px 16px;
+  }
+
+  .qi_chat__welcome p,
+  .qi_chat__message--assistant .qi_chat__bubble {
+    max-width: 88%;
+  }
+
+  .qi_chat__suggestions {
+    padding: 0 16px 14px;
+  }
+
+  .qi_chat__form {
+    margin: 0 16px;
+  }
+
+  .qi_chat__footnote {
+    margin-right: 16px;
+    margin-left: 16px;
+  }
+}

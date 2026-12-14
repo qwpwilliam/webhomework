@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--
+  姓名：齐元铭 | 学号：24001010416 |
+  时间：2026-11-30 | 大模型：Copilot SDK
+
+  爱奇艺视频平台 · Supabase AI 聊天
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="齐元铭 24001010416" />
+    <meta name="description" content="使用 Supabase Edge Function 与 DeepSeek AI 对话" />
+    <title>AI 聊天 | 爱奇艺视频平台</title>
+    <link rel="icon" type="image/svg+xml" href="./images/qi_logo.svg" />
+    <link rel="stylesheet" href="./css/qi_main.css" />
+    <link rel="stylesheet" href="./css/qi_chat.css" />
+  </head>
+  <body>
+    <canvas id="qiCanvas" class="qi_canvas"></canvas>
+    <div class="qi_glow qi_glow--green"></div>
+    <div class="qi_glow qi_glow--cyan"></div>
+
+    <header class="qi_header">
+      <a class="qi_brand qi_chat__brand" href="./index.html">
+        <span class="qi_brand__logo">iQIYI</span>
+        <span>
+          <span class="qi_brand__name">爱奇艺视频平台</span>
+          <span class="qi_brand__patent">AI CHAT · DEEPSEEK</span>
+        </span>
+      </a>
+      <div id="qi_user_status_box" class="qi_header__meta">正在检查状态...</div>
+    </header>
+
+    <main class="qi_chat">
+      <section class="qi_chat__panel" aria-label="AI 聊天">
+        <div class="qi_chat__heading">
+          <div>
+            <p class="qi_chat__eyebrow">SUPABASE EDGE FUNCTION</p>
+            <h1>和 AI 聊聊</h1>
+            <p class="qi_chat__subtitle">DeepSeek V4 Flash · 对话通过安全的服务端代理</p>
+          </div>
+          <a class="qi_chat__back" href="./index.html">返回首页</a>
+        </div>
+
+        <div id="qi_chat_messages" class="qi_chat__messages" aria-live="polite">
+          <div class="qi_chat__welcome">
+            <span class="qi_chat__avatar" aria-hidden="true">AI</span>
+            <p>你好！我是 AI 助手。可以向我提问、请我解释概念，或一起梳理想法。</p>
+          </div>
+        </div>
+
+        <div id="qi_chat_notice" class="qi_chat__notice" role="status" hidden></div>
+        <div class="qi_chat__suggestions" aria-label="试试这些问题">
+          <button type="button" class="qi_chat__suggestion">帮我制定一个高效的学习计划</button>
+          <button type="button" class="qi_chat__suggestion">用简单的例子解释人工智能</button>
+          <button type="button" class="qi_chat__suggestion">给我一些健康的晚餐灵感</button>
+        </div>
+
+        <form id="qi_chat_form" class="qi_chat__form">
+          <label class="qi_chat__sr-only" for="qi_chat_input">输入消息</label>
+          <textarea
+            id="qi_chat_input"
+            class="qi_chat__input"
+            name="message"
+            rows="1"
+            maxlength="4000"
+            placeholder="输入消息，按 Enter 发送..."
+            required
+          ></textarea>
+          <button id="qi_chat_send" class="qi_chat__send" type="submit">发送</button>
+        </form>
+        <p class="qi_chat__footnote">请勿在对话中填写密码、密钥或其他敏感个人信息。</p>
+      </section>
+    </main>
+
+    <script src="./js/qi_canvas.js"></script>
+    <script src="./js/qi_auth.js"></script>
+    <script src="./js/qi_chat.js"></script>
+  </body>
+</html>

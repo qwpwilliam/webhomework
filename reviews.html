@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!--
+  姓名：齐元铭 | 学号：24001010416 |
+  时间：2026-11-19 | 大模型：Gemini-3-Flash-Preview
+
+  商业评论 Excel 上传、模拟分析与展示
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="齐元铭 24001010416" />
+    <meta name="description" content="上传商业评论 Excel，由大模型进行情感分析并展示精选评论。" />
+    <title>商业评论分析 | 齐元铭视频平台</title>
+    <link rel="icon" type="image/svg+xml" href="./images/qi_logo.svg" />
+    <link rel="stylesheet" href="./css/qi_main.css" />
+    <link rel="stylesheet" href="./css/qi_reviews.css" />
+  </head>
+  <body>
+    <canvas id="qiCanvas" class="qi_canvas"></canvas>
+    <div class="qi_glow qi_glow--green"></div>
+    <div class="qi_glow qi_glow--cyan"></div>
+
+    <header class="qi_header">
+      <div class="qi_brand">
+        <a class="qi_brand__logo" href="./index.html" title="返回首页">iQIYI</a>
+        <span>
+          <span class="qi_brand__name">齐元铭视频平台</span>
+          <span class="qi_brand__patent">qi × review insights</span>
+        </span>
+      </div>
+      <div id="qi_user_status_box" class="qi_header__meta">正在检查状态...</div>
+      <div class="qi_header__meta"><a href="./index.html">← 返回首页</a></div>
+    </header>
+
+    <main class="qi_page">
+      <section class="qi_hero qi_reviews__hero">
+        <p class="qi_hero__eyebrow">AI BUSINESS REVIEW INSIGHTS</p>
+        <h1 class="qi_hero__title">商业评论<span>智能分析</span></h1>
+        <p class="qi_hero__desc">
+          上传 Excel，由 AI 识别每条评论的情感倾向（好评、中评、差评），查看分析分布并参考有价值的精选评论。
+        </p>
+      </section>
+
+      <section class="qi_reviews__upload qi_panel">
+        <div class="qi_panel__head">
+          <h2 class="qi_panel__title">上传评论 Excel</h2>
+          <a class="qi_reviews__template" href="/api/reviews/template">下载 Excel 模板 →</a>
+        </div>
+        <form id="qiReviewForm" class="qi_reviews__form">
+          <label class="qi_reviews__drop" for="qiReviewFile">
+            <span class="qi_reviews__uploadIcon" aria-hidden="true">📊</span>
+            <strong id="qiReviewFileName">选择 .xlsx 文件或拖放到此处</strong>
+            <span>支持 .xlsx，最大 5 MB，每次建议不超过 100 条数据</span>
+          </label>
+          <input id="qiReviewFile" class="qi_reviews__file" type="file" accept=".xlsx" required />
+          <button id="qiReviewSubmit" class="qi_btn qi_btn--primary" type="submit">开始智能分析</button>
+        </form>
+        <p class="qi_reviews__format">
+          Excel 第一行必须包含：评论ID、商家名称、评论内容。配置 <code>backend/.env</code>
+          中的 <code>QI_LLM_API_KEY</code>、<code>QI_LLM_MODEL</code> 和可选的兼容接口地址 <code>QI_LLM_BASE_URL</code> 即可。
+        </p>
+        <p id="qiReviewStatus" class="qi_reviews__status" role="status">请选择 Excel 文件开始分析</p>
+      </section>
+
+      <section id="qiReviewResults" class="qi_reviews__results" hidden>
+        <div class="qi_section__head">
+          <h2 class="qi_section__title">分析报告</h2>
+          <span id="qiReviewTotal" class="qi_section__hint"></span>
+        </div>
+        <div class="qi_reviews__overview">
+          <article class="qi_panel qi_reviews__chartPanel">
+            <h3 class="qi_reviews__panelTitle">情感倾向分布</h3>
+            <div class="qi_reviews__chartLayout">
+              <div id="qiReviewChart" class="qi_reviews__chart" role="img" aria-label="情感倾向分布饼状图">
+                <span id="qiReviewChartTotal" class="qi_reviews__chartTotal"></span>
+              </div>
+              <ul id="qiReviewLegend" class="qi_reviews__legend"></ul>
+            </div>
+          </article>
+          <article class="qi_panel qi_reviews__featuredPanel">
+            <div class="qi_panel__head">
+              <h3 class="qi_reviews__panelTitle">有价值的精选评论</h3>
+              <span id="qiReviewFeaturedCount" class="qi_tag"></span>
+            </div>
+            <div id="qiReviewFeatured" class="qi_reviews__featured"></div>
+          </article>
+        </div>
+
+        <article class="qi_panel qi_reviews__tablePanel">
+          <h3 class="qi_reviews__panelTitle">详细评论结果</h3>
+          <div class="qi_reviews__tableWrap">
+            <table class="qi_reviews__table">
+              <thead>
+                <tr><th>评论 ID</th><th>商家</th><th>评论内容</th><th>分类</th><th>AI 分析结果</th></tr>
+              </thead>
+              <tbody id="qiReviewRows"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="qi_footer">
+      <span>© <span data-qi-year>2026</span> 齐元铭 | 24001010416 | 齐元铭视频平台</span>
+      <span>接口：POST /api/reviews/analyze 和 GET /api/reviews/template</span>
+    </footer>
+
+    <script src="./js/qi_canvas.js"></script>
+    <script src="./js/qi_reviews.js"></script>
+    <script src="./js/qi_auth.js"></script>
+  </body>
+</html>

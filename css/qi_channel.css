@@ -1,0 +1,394 @@
+/* 姓名：齐元铭 | 学号：24001010416 |
+   时间：2026-12-11 | 大模型：deepseek-flash
+
+   爱奇艺频道页样式：频道头图、筛选栏、竖版海报网格 */
+
+.qi_iy__channel-hero {
+  position: relative;
+  min-height: 300px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.qi_iy__channel-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  filter: blur(2px) saturate(0.9) brightness(0.55);
+  transform: scale(1.04);
+}
+
+.qi_iy__channel-hero-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(15, 15, 18, 0.94), rgba(15, 15, 18, 0.55) 50%, rgba(15, 15, 18, 0.86)),
+    linear-gradient(0deg, #0f0f12 0%, rgba(15, 15, 18, 0.15) 65%, rgba(15, 15, 18, 0.5) 100%);
+}
+
+.qi_iy__channel-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 96px 36px 24px;
+}
+
+.qi_iy__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: #92929b;
+  font-size: 12px;
+}
+
+.qi_iy__breadcrumb a:hover {
+  color: var(--qi-iy-green-bright);
+}
+
+.qi_iy__channel-title {
+  margin: 0;
+  color: #f6f6f8;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.qi_iy__channel-intro {
+  max-width: 720px;
+  margin: 8px 0 0;
+  color: #b9b9c1;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.qi_iy__channel-content {
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 20px 36px 0;
+}
+
+.qi_iy__filters {
+  padding: 16px 18px;
+  border: 1px solid var(--qi-iy-line);
+  border-radius: 6px;
+  background: var(--qi-iy-panel);
+}
+
+.qi_iy__filter-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.qi_iy__filter-row + .qi_iy__filter-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.045);
+  margin-top: 6px;
+  padding-top: 10px;
+}
+
+.qi_iy__filter-label {
+  flex: 0 0 42px;
+  padding-top: 4px;
+  color: #777780;
+  font-size: 12px;
+}
+
+.qi_iy__filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.qi_iy__filter-btn {
+  padding: 3px 10px;
+  border-radius: 3px;
+  color: #b5b5bd;
+  font-size: 12px;
+}
+
+.qi_iy__filter-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.qi_iy__filter-btn.qi_iy__is-active {
+  background: rgba(0, 193, 90, 0.14);
+  color: var(--qi-iy-green-bright);
+}
+
+.qi_iy__channel-list-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 20px 0 0;
+}
+
+.qi_iy__channel-list-title {
+  margin: 0;
+  color: #ececf0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.qi_iy__channel-count {
+  color: #85858d;
+  font-size: 12px;
+}
+
+.qi_iy__poster-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 24px 18px;
+  padding: 22px 0 8px;
+}
+
+.qi_iy__poster-card {
+  min-width: 0;
+}
+
+.qi_iy__poster-link {
+  display: block;
+  min-width: 0;
+}
+
+.qi_iy__poster-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border-radius: 5px;
+  background: #1b1b20;
+}
+
+.qi_iy__poster-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.38s ease;
+}
+
+.qi_iy__poster-link:hover .qi_iy__poster-media img {
+  transform: scale(1.045);
+}
+
+.qi_iy__poster-media::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.38), transparent 45%);
+  content: "";
+  pointer-events: none;
+}
+
+.qi_iy__poster-badge {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  max-width: calc(100% - 8px);
+  padding: 2px 6px;
+  border-radius: 0 0 4px 0;
+  background: rgba(0, 193, 90, 0.92);
+  color: #04240f;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.qi_iy__poster-badge--vip {
+  background: linear-gradient(90deg, #f3d58f, #d9a64a);
+  color: #4a2a00;
+}
+
+.qi_iy__poster-badge--solo {
+  background: rgba(74, 168, 255, 0.92);
+  color: #04182a;
+}
+
+.qi_iy__poster-badge--new {
+  background: rgba(255, 90, 89, 0.92);
+  color: #fff;
+}
+
+.qi_iy__poster-rating {
+  position: absolute;
+  z-index: 2;
+  right: 6px;
+  bottom: 5px;
+  color: #ffb84d;
+  font-size: 12px;
+  font-weight: 700;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.qi_iy__poster-hover {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.qi_iy__poster-link:hover .qi_iy__poster-hover {
+  opacity: 1;
+}
+
+.qi_iy__poster-title {
+  overflow: hidden;
+  margin: 8px 0 0;
+  color: #ececf0;
+  font-size: 14px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qi_iy__poster-desc {
+  overflow: hidden;
+  margin: 2px 0 0;
+  color: #8d8d96;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qi_iy__poster-tags {
+  overflow: hidden;
+  margin: 3px 0 0;
+  color: #6f6f78;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qi_iy__channel-empty {
+  padding: 70px 20px;
+  color: #7d7d86;
+  text-align: center;
+}
+
+.qi_iy__channel-empty strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #d3d3da;
+  font-size: 18px;
+}
+
+@media (max-width: 1420px) {
+  .qi_iy__poster-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1200px) {
+  .qi_iy__poster-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .qi_iy__channel-hero-inner {
+    padding: 88px 22px 20px;
+  }
+
+  .qi_iy__channel-content {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .qi_iy__channel-title {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 760px) {
+  .qi_iy__channel-hero {
+    min-height: 230px;
+  }
+
+  .qi_iy__channel-hero-inner {
+    min-height: 230px;
+    padding: 78px 14px 16px;
+  }
+
+  .qi_iy__channel-title {
+    font-size: 24px;
+  }
+
+  .qi_iy__channel-intro {
+    margin-top: 5px;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .qi_iy__channel-content {
+    padding: 14px 14px 0;
+  }
+
+  .qi_iy__filters {
+    padding: 10px 12px;
+  }
+
+  .qi_iy__filter-row {
+    gap: 6px;
+  }
+
+  .qi_iy__filter-label {
+    flex-basis: 34px;
+    font-size: 11px;
+  }
+
+  .qi_iy__filter-options {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 3px;
+    scrollbar-width: none;
+  }
+
+  .qi_iy__filter-options::-webkit-scrollbar {
+    display: none;
+  }
+
+  .qi_iy__filter-btn {
+    flex: 0 0 auto;
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+
+  .qi_iy__poster-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 10px;
+    padding-top: 16px;
+  }
+
+  .qi_iy__poster-title {
+    font-size: 12px;
+  }
+
+  .qi_iy__poster-desc {
+    font-size: 10px;
+  }
+
+  .qi_iy__poster-tags {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .qi_iy__poster-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

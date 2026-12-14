@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!--
+  姓名：齐元铭 | 学号：24001010416 |
+  时间：2026-11-19 | 大模型：Gemini-3-Flash-Preview
+
+  图像识别与语音转写
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="齐元铭 24001010416" />
+    <meta name="description" content="上传图片进行图像识别，上传音频或录音进行语音转写。" />
+    <title>图像与语音识别 | 齐元铭视频平台</title>
+    <link rel="icon" type="image/svg+xml" href="./images/qi_logo.svg" />
+    <link rel="stylesheet" href="./css/qi_main.css" />
+    <link rel="stylesheet" href="./css/qi_recognition.css" />
+  </head>
+  <body>
+    <canvas id="qiCanvas" class="qi_canvas"></canvas>
+    <div class="qi_glow qi_glow--green"></div>
+    <div class="qi_glow qi_glow--cyan"></div>
+
+    <header class="qi_header">
+      <div class="qi_brand">
+        <a class="qi_brand__logo" href="./index.html" title="返回首页">iQIYI</a>
+        <span>
+          <span class="qi_brand__name">齐元铭视频平台</span>
+          <span class="qi_brand__patent">qi × multimodal AI</span>
+        </span>
+      </div>
+      <div id="qi_user_status_box" class="qi_header__meta">正在检查状态...</div>
+      <div class="qi_header__meta"><a href="./index.html">← 返回首页</a></div>
+    </header>
+
+    <main class="qi_page">
+      <section class="qi_hero qi_rec__hero">
+        <p class="qi_hero__eyebrow">IMAGE & SPEECH RECOGNITION</p>
+        <h1 class="qi_hero__title">图像<span>语音识别</span></h1>
+        <p class="qi_hero__desc">
+          上传图片查看内容、识别图片文字，上传音频或使用麦克风录音将语音转换为文字。
+        </p>
+      </section>
+
+      <section class="qi_rec__grid">
+        <article class="qi_rec__panel">
+          <div class="qi_rec__panelHead">
+            <span class="qi_rec__step">01 / IMAGE</span>
+            <span class="qi_tag">QWEN3-VL · 视觉识别</span>
+          </div>
+          <h2 class="qi_rec__title">图像识别</h2>
+          <p class="qi_rec__description">识别图片内容、主要物体，并提取图片中的文字。</p>
+
+          <form id="qiImageForm" class="qi_rec__form">
+            <label class="qi_rec__drop" for="qiImageFile">
+              <span class="qi_rec__dropIcon" aria-hidden="true">📸</span>
+              <strong id="qiImageFileName">选择图片或拖放到此处</strong>
+              <span>仅支持 JPEG、PNG、WebP，最大 10 MB</span>
+            </label>
+            <input id="qiImageFile" class="qi_rec__fileInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" />
+            <img id="qiImagePreview" class="qi_rec__imagePreview" alt="待识别图片预览" hidden />
+            <button id="qiImageSubmit" class="qi_rec__submit" type="submit">开始识别</button>
+          </form>
+
+          <p id="qiImageStatus" class="qi_rec__status" role="status">请选择一个图片文件</p>
+          <section id="qiImageResult" class="qi_rec__result" aria-live="polite" hidden>
+            <h3>图片描述</h3>
+            <p id="qiImageDescription" class="qi_rec__summary"></p>
+            <div class="qi_rec__resultBlock">
+              <h4>识别物体</h4>
+              <ul id="qiImageObjects"></ul>
+            </div>
+            <div class="qi_rec__resultBlock">
+              <h4>图片文字</h4>
+              <ul id="qiImageText"></ul>
+            </div>
+          </section>
+        </article>
+
+        <article class="qi_rec__panel">
+          <div class="qi_rec__panelHead">
+            <span class="qi_rec__step">02 / SPEECH</span>
+            <span class="qi_tag">SENSEVOICE · 语音转写</span>
+          </div>
+          <h2 class="qi_rec__title">语音转文字</h2>
+          <p class="qi_rec__description">上传音频文件或使用麦克风录音，语音模型自动识别语音内容。</p>
+
+          <form id="qiAudioForm" class="qi_rec__form">
+            <label class="qi_rec__drop qi_rec__drop--compact" for="qiAudioFile">
+              <span class="qi_rec__dropIcon" aria-hidden="true">🎙️</span>
+              <strong id="qiAudioFileName">选择音频文件</strong>
+              <span>支持 16-bit PCM WAV 或 OGG Opus，最大 8 MiB，最长 120 秒</span>
+            </label>
+            <input id="qiAudioFile" class="qi_rec__fileInput" type="file" accept="audio/wav,audio/ogg,.wav,.ogg" />
+            <div class="qi_rec__recordControls">
+              <button id="qiRecordButton" class="qi_rec__secondary" type="button">🔴 开始录音</button>
+              <span id="qiRecordTimer" class="qi_rec__timer">00:00</span>
+            </div>
+            <audio id="qiAudioPreview" class="qi_rec__audioPreview" controls hidden></audio>
+            <button id="qiAudioSubmit" class="qi_rec__submit" type="submit">开始转写</button>
+          </form>
+
+          <p id="qiAudioStatus" class="qi_rec__status" role="status">请选择音频文件或开始录音</p>
+          <section id="qiAudioResult" class="qi_rec__result qi_rec__audioResult" aria-live="polite" hidden>
+            <div class="qi_rec__resultHeader">
+              <h3>识别文本</h3>
+              <button id="qiCopyTranscript" class="qi_rec__copy" type="button">复制文本</button>
+            </div>
+            <p id="qiTranscript" class="qi_rec__transcript"></p>
+            <span id="qiAudioModel" class="qi_rec__model"></span>
+          </section>
+        </article>
+      </section>
+
+      <aside class="qi_rec__config">
+        <strong>配置说明：</strong>
+        <span>图像识别使用硅基流动视觉模型 <code>Qwen3-VL</code>，语音识别使用 <code>SenseVoice</code>。API 地址与密钥均在后端 <code>.env</code> 中配置，密钥不会发送到客户端。</span>
+      </aside>
+    </main>
+
+    <footer class="qi_footer">
+      <span>© <span data-qi-year>2026</span> 齐元铭 | 24001010416 | 齐元铭视频平台</span>
+      <span>接口：POST /api/recognition/image 和 POST /api/recognition/audio</span>
+    </footer>
+
+    <script src="./js/qi_canvas.js"></script>
+    <script src="./js/qi_recognition.js"></script>
+    <script src="./js/qi_auth.js"></script>
+  </body>
+</html>

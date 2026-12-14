@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<!--
+  姓名：齐元铭 | 学号：24001010416 |
+  时间：2026-12-11 | 大模型：deepseek-flash
+
+  爱奇艺风格首页：左侧频道导航 + 顶部搜索 + 主视觉 + 热播/电影/综艺/动漫等模块
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="齐元铭 24001010416" />
+    <meta name="description" content="爱奇艺风格影视首页 - 齐元铭 24001010416 - 原生 HTML / CSS / JavaScript" />
+    <title>爱奇艺 iQIYI-热门独播剧集在线观看</title>
+    <link rel="icon" type="image/svg+xml" href="./images/qi_logo.svg" />
+    <link rel="stylesheet" href="./css/qi_iqiyi.css" />
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
+      <symbol id="qi_i_home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></symbol>
+      <symbol id="qi_i_user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.6-4 3.2-6 7-6s6.4 2 7 6"/></symbol>
+      <symbol id="qi_i_play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+      <symbol id="qi_i_video" viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="m17 10 4-2v8l-4-2z"/></symbol>
+      <symbol id="qi_i_short" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M10 9v6l5-3z"/></symbol>
+      <symbol id="qi_i_fire" viewBox="0 0 24 24"><path d="M12 3c1 3-2 4-2 7a4 4 0 0 0 8 0c0-2-1-3-2-4 0 2-1 3-2 3 1-2 0-4-2-6z"/><path d="M8 14a5 5 0 0 0 10 0c0-1 0-2-.5-3"/></symbol>
+      <symbol id="qi_i_crown" viewBox="0 0 24 24"><path d="m4 8 4 3 4-6 4 6 4-3-2 10H6z"/><path d="M6 21h12"/></symbol>
+      <symbol id="qi_i_tv" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 3 4 3 4-3"/></symbol>
+      <symbol id="qi_i_film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M17 9h4M3 15h4M17 15h4"/></symbol>
+      <symbol id="qi_i_mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></symbol>
+      <symbol id="qi_i_star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></symbol>
+      <symbol id="qi_i_smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14a4 4 0 0 0 8 0M9 9h.01M15 9h.01"/></symbol>
+      <symbol id="qi_i_book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 3v18"/></symbol>
+      <symbol id="qi_i_chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8 12h8M8 8h5"/></symbol>
+      <symbol id="qi_i_trailer" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+      <symbol id="qi_i_trophy" viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 14v4M8 21h8"/></symbol>
+      <symbol id="qi_i_gamepad" viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 0 1 4 4v3a4 4 0 0 1-7 2l-1-1H10l-1 1a4 4 0 0 1-7-2v-3a4 4 0 0 1 4-4z"/><path d="M8 12h3M9.5 10.5v3M15 12h.01M17 14h.01"/></symbol>
+      <symbol id="qi_i_sword" viewBox="0 0 24 24"><path d="m14 4 6-1-1 6-7 7-4-4z"/><path d="m6 13 5 5M3 21l4-4"/></symbol>
+      <symbol id="qi_i_ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M6 6c3 4 3 8 0 12M18 6c-3 4-3 8 0 12"/></symbol>
+      <symbol id="qi_i_live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M5.5 5.5a9 9 0 0 0 0 13M18.5 5.5a9 9 0 0 1 0 13M8 8a5.5 5.5 0 0 0 0 8M16 8a5.5 5.5 0 0 1 0 8"/></symbol>
+      <symbol id="qi_i_heart" viewBox="0 0 24 24"><path d="M20.8 5.7a5.5 5.5 0 0 0-7.8 0L12 6.7l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.5a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+      <symbol id="qi_i_vr" viewBox="0 0 24 24"><path d="M3 8h18v9H3z"/><path d="M7 17v3M17 17v3M8 12h2M14 12h2"/></symbol>
+      <symbol id="qi_i_grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+      <symbol id="qi_i_search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+      <symbol id="qi_i_filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4 2v-8z"/></symbol>
+      <symbol id="qi_i_gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M8 8C6 8 5 6.5 5 5.5S6 3 8 3c2.5 0 4 5 4 5M16 8c2 0 3-1.5 3-2.5S18 3 16 3c-2.5 0-4 5-4 5"/></symbol>
+      <symbol id="qi_i_download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+      <symbol id="qi_i_message" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+      <symbol id="qi_i_history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+      <symbol id="qi_i_upload" viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M4 4h16"/></symbol>
+      <symbol id="qi_i_menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="qi_i_close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="qi_i_mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></symbol>
+      <symbol id="qi_i_plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="qi_i_arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    </svg>
+
+    <aside class="qi_iy__sidebar" id="qi_iy_sidebar" aria-label="爱奇艺频道导航">
+      <a class="qi_iy__logo" href="./index.html" aria-label="爱奇艺首页">
+        <span class="qi_iy__logo-text">iQIYI</span>
+        <span class="qi_iy__logo-sub">爱奇艺</span>
+      </a>
+      <nav class="qi_iy__nav">
+          <a class="qi_iy__nav-item qi_iy__is-active" href="./index.html"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_home"></use></svg><span class="qi_iy__nav-label">首页</span></a>
+          <a class="qi_iy__nav-item" href="./channel.html?type=guess"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_user"></use></svg><span class="qi_iy__nav-label">关注</span></a>
+          <a class="qi_iy__nav-item" href="./index.html#trailer"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_video"></use></svg><span class="qi_iy__nav-label">短视频</span></a>
+          <a class="qi_iy__nav-item" href="./channel.html?type=tv"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_short"></use></svg><span class="qi_iy__nav-label">短剧</span><em class="qi_iy__nav-tag">免费</em></a>
+          <a class="qi_iy__nav-item" href="./index.html#hot"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_fire"></use></svg><span class="qi_iy__nav-label">最新最热</span><span class="qi_iy__nav-dot"></span></a>
+          <a class="qi_iy__nav-item" href="#vip" data-toast="会员中心为演示功能"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_crown"></use></svg><span class="qi_iy__nav-label">会员中心</span></a>
+          <div class="qi_iy__nav-sep"></div>
+          <a class="qi_iy__nav-item" href="./detail.html?title=%E4%BA%91%E5%88%9D%E4%BB%A4"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg><span class="qi_iy__nav-label">云初令</span></a>
+          <a class="qi_iy__nav-item" href="./channel.html?type=tv"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_tv"></use></svg><span class="qi_iy__nav-label">电视剧</span></a>
+          <a class="qi_iy__nav-item" href="./channel.html?type=guess"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_film"></use></svg><span class="qi_iy__nav-label">剧好看</span></a>
+          <div class="qi_iy__nav-sep"></div>
+          <a class="qi_iy__nav-item" href="./channel.html?type=movie"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_film"></use></svg><span class="qi_iy__nav-label">电影</span></a>
+          <a class="qi_iy__nav-item" href="./channel.html?type=anime"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_star"></use></svg><span class="qi_iy__nav-label">动漫</span></a>
+          <a class="qi_iy__nav-item" href="./channel.html?type=variety"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_mic"></use></svg><span class="qi_iy__nav-label">综艺</span></a>
+          <a class="qi_iy__nav-item" href="./channel.html?type=kids"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_smile"></use></svg><span class="qi_iy__nav-label">少儿</span></a>
+          <a class="qi_iy__nav-item" href="./channel.html?type=anime"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_book"></use></svg><span class="qi_iy__nav-label">漫剧</span></a>
+          <a class="qi_iy__nav-item" href="./channel.html?type=doc"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_film"></use></svg><span class="qi_iy__nav-label">纪录片</span></a>
+          <a class="qi_iy__nav-item" href="./channel.html?type=doc"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_book"></use></svg><span class="qi_iy__nav-label">知识</span></a>
+          <a class="qi_iy__nav-item" href="./index.html#rank"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_chat"></use></svg><span class="qi_iy__nav-label">互动</span></a>
+          <div class="qi_iy__nav-sep"></div>
+          <a class="qi_iy__nav-item" href="./index.html#trailer"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_trailer"></use></svg><span class="qi_iy__nav-label">新片预告</span></a>
+          <a class="qi_iy__nav-item" href="./index.html#rank"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_trophy"></use></svg><span class="qi_iy__nav-label">风云榜</span></a>
+          <a class="qi_iy__nav-item" href="./index.html#hot"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_gamepad"></use></svg><span class="qi_iy__nav-label">游戏</span></a>
+          <a class="qi_iy__nav-item" href="./index.html#hot"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_sword"></use></svg><span class="qi_iy__nav-label">传奇游戏库</span></a>
+          <a class="qi_iy__nav-item" href="./index.html#hot"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_ball"></use></svg><span class="qi_iy__nav-label">体育</span></a>
+          <a class="qi_iy__nav-item" href="./index.html#hot"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_live"></use></svg><span class="qi_iy__nav-label">直播</span></a>
+          <a class="qi_iy__nav-item" href="./channel.html?type=doc"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_heart"></use></svg><span class="qi_iy__nav-label">公益</span></a>
+          <a class="qi_iy__nav-item" href="./channel.html?type=guess"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_book"></use></svg><span class="qi_iy__nav-label">小说</span></a>
+          <a class="qi_iy__nav-item" href="./channel.html?type=guess"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_vr"></use></svg><span class="qi_iy__nav-label">VR</span></a>
+          <button class="qi_iy__nav-item" type="button" data-action="channels"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_grid"></use></svg><span class="qi_iy__nav-label">全部频道</span></button>
+      </nav>
+      <div class="qi_iy__sidebar-foot">
+        <button class="qi_iy__sidebar-course" type="button" data-action="channels"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_grid"></use></svg> 课程实验入口</button>
+      </div>
+    </aside>
+
+    <div class="qi_iy__scrim" data-action="close-sidebar" aria-hidden="true"></div>
+
+    <header class="qi_iy__topbar" id="qi_iy_topbar">
+      <button class="qi_iy__menu" type="button" data-action="toggle-sidebar" aria-label="打开频道菜单"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_menu"></use></svg></button>
+      <div class="qi_iy__search" role="search">
+        <button class="qi_iy__search-filter" type="button" data-toast="筛选功能为演示入口"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_filter"></use></svg> 筛选</button>
+        <label class="qi_iy__sr-only" for="qi_iy_search_input">搜索影视内容</label>
+        <input id="qi_iy_search_input" class="qi_iy__search-input" type="search" placeholder="什么意思夫妇" autocomplete="off" />
+        <span class="qi_iy__search-tag">新</span>
+        <button id="qi_iy_search_submit" class="qi_iy__search-submit" type="button" aria-label="搜索"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_search"></use></svg></button>
+      </div>
+      <a class="qi_iy__vip" href="#" data-toast="开通会员为演示功能，暂未接入支付"><span>开通会员 · 新客特惠</span><strong>首月12元</strong></a>
+      <nav class="qi_iy__quick" aria-label="快捷入口">
+        <a class="qi_iy__quick-link" href="#" data-toast="免费看为演示入口"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_gift"></use></svg><span>免费看</span></a><a class="qi_iy__quick-link" href="#" data-toast="游戏为演示入口"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_gamepad"></use></svg><span>游戏</span></a><a class="qi_iy__quick-link" href="#" data-toast="客户端为演示入口"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_download"></use></svg><span>客户端</span></a><a class="qi_iy__quick-link" href="#" data-toast="快捷访问为演示入口"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_grid"></use></svg><span>快捷访问</span></a><a class="qi_iy__quick-link" href="#" data-toast="消息为演示入口"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_message"></use></svg><span>消息</span></a><a class="qi_iy__quick-link" href="#" data-toast="历史为演示入口"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_history"></use></svg><span>历史</span></a><a class="qi_iy__quick-link" href="#" data-toast="上传为演示入口"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_upload"></use></svg><span>上传</span></a>
+      </nav>
+      <div class="qi_iy__user" id="qi_iy_user">
+        <a class="qi_iy__login" href="./qi_login.html">登录</a>
+      </div>
+    </header>
+
+    <main class="qi_iy__main" id="top">
+      <section class="qi_iy__hero" id="vip">
+        <img class="qi_iy__hero-bg" src="./images/iqiyi/hero-game.jpg" alt="云初令主视觉" width="2260" height="744" />
+        <div class="qi_iy__hero-shade"></div>
+        <div class="qi_iy__hero-inner">
+          <img class="qi_iy__hero-logo" src="./images/iqiyi/logo-yun-chuling.png" alt="云初令" width="484" height="300" />
+          <p class="qi_iy__hero-rank"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_trophy"></use></svg> 热播总榜 No.1</p>
+          <p class="qi_iy__hero-quote">云初规矩立住掌家不烧心</p>
+          <p class="qi_iy__hero-meta">
+            最高热度破 9000
+            <span class="qi_iy__hero-tags"><span class="qi_iy__hero-tag">古装爱情</span><span class="qi_iy__hero-tag">复仇</span></span>
+            <br />
+            张云龙 虞书欣 &nbsp;|&nbsp; 虞书欣张云龙复仇爽斗
+          </p>
+          <div class="qi_iy__hero-actions">
+            <a class="qi_iy__btn qi_iy__btn--primary" href="./detail.html?title=%E4%BA%91%E5%88%9D%E4%BB%A4"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</a>
+            <a class="qi_iy__btn qi_iy__btn--ghost" href="#" data-toast="已加入片单（演示）"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_plus"></use></svg> 加入片单</a>
+          </div>
+          <button class="qi_iy__mute" type="button" aria-label="静音" data-toast="静音为演示按钮"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_mute"></use></svg></button>
+          <div class="qi_iy__mini-row">
+
+            <a class="qi_iy__mini" href="./detail.html?title=%E4%BA%91%E5%88%9D%E4%BB%A4">
+              <div class="qi_iy__mini-media">
+                <img src="./images/iqiyi/mini-yun-chuling.jpg" alt="云初令" width="284" height="160" loading="lazy" />
+                <span class="qi_iy__mini-badge">限免第3集</span>
+              </div>
+              <p class="qi_iy__mini-title">云初令</p>
+              <p class="qi_iy__mini-sub">古装爱情 · 复仇</p>
+            </a>
+            <a class="qi_iy__mini" href="./detail.html?title=%E7%83%88%E7%84%B0%E8%A7%89%E9%86%92%E9%A1%B5%E6%B8%B8">
+              <div class="qi_iy__mini-media">
+                <img src="./images/iqiyi/hero-02.jpg" alt="烈焰觉醒页游" width="284" height="160" loading="lazy" />
+                <span class="qi_iy__mini-badge">页游</span>
+              </div>
+              <p class="qi_iy__mini-title">烈焰觉醒页游</p>
+              <p class="qi_iy__mini-sub">传奇新版本</p>
+            </a>
+            <a class="qi_iy__mini" href="./detail.html?title=%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D%E5%A4%AB%E5%A6%87">
+              <div class="qi_iy__mini-media">
+                <img src="./images/iqiyi/mini-shenme.jpg" alt="什么意思夫妇" width="284" height="160" loading="lazy" />
+                <span class="qi_iy__mini-badge">新</span>
+              </div>
+              <p class="qi_iy__mini-title">什么意思夫妇</p>
+              <p class="qi_iy__mini-sub">都市喜剧</p>
+            </a>
+            <a class="qi_iy__mini" href="./detail.html?title=%E5%8E%9F%E5%A7%8B%E4%BC%A0%E5%A5%87176">
+              <div class="qi_iy__mini-media">
+                <img src="./images/iqiyi/hero-yun-chuling.jpg" alt="原始传奇176" width="284" height="160" loading="lazy" />
+                <span class="qi_iy__mini-badge">1.76</span>
+              </div>
+              <p class="qi_iy__mini-title">原始传奇176</p>
+              <p class="qi_iy__mini-sub">复古专区</p>
+            </a>
+            <a class="qi_iy__mini" href="./detail.html?title=%E4%B8%A4%E4%BA%AC%E5%8D%81%E4%BA%94%E6%97%A5">
+              <div class="qi_iy__mini-media">
+                <img src="./images/iqiyi/mini-liangjing.jpg" alt="两京十五日" width="284" height="160" loading="lazy" />
+                <span class="qi_iy__mini-badge">限免44-46集</span>
+              </div>
+              <p class="qi_iy__mini-title">两京十五日</p>
+              <p class="qi_iy__mini-sub">悬疑冒险水路剧</p>
+            </a>
+            <a class="qi_iy__mini" href="./detail.html?title=%E7%83%88%E7%84%B0%E8%A7%89%E9%86%92%E5%85%A8%E6%96%B0%E7%89%88%E6%9C%AC">
+              <div class="qi_iy__mini-media">
+                <img src="./images/iqiyi/hero-03.jpg" alt="烈焰觉醒全新版本" width="284" height="160" loading="lazy" />
+                <span class="qi_iy__mini-badge">新版本</span>
+              </div>
+              <p class="qi_iy__mini-title">烈焰觉醒全新版本</p>
+              <p class="qi_iy__mini-sub">传奇页游</p>
+            </a>
+            <a class="qi_iy__mini" href="./detail.html?title=%E7%99%BE%E6%88%98%E9%9C%B8%E4%B8%BB">
+              <div class="qi_iy__mini-media">
+                <img src="./images/iqiyi/hero-04.jpg" alt="百战霸主" width="284" height="160" loading="lazy" />
+                <span class="qi_iy__mini-badge">公测</span>
+              </div>
+              <p class="qi_iy__mini-title">百战霸主</p>
+              <p class="qi_iy__mini-sub">热血攻沙</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div class="qi_iy__content">
+
+        <section class="qi_iy__section" id="hot">
+          <div class="qi_iy__section-head">
+            <h2 class="qi_iy__section-heading qi_iy__section-heading--hot">正在热播<span class="qi_iy__section-note">每周一至周四 20:00 更新</span></h2>
+            <div class="qi_iy__tabs" data-tabs="hot">
+              <button class="qi_iy__tab qi_iy__is-active" type="button" data-tab="recommend">推荐</button>
+              <button class="qi_iy__tab" type="button" data-tab="hot">最热</button>
+              <button class="qi_iy__tab" type="button" data-tab="new">最新</button>
+            </div>
+            <span class="qi_iy__section-promo">五中全会《伟大的长征》正在热播</span>
+            <a class="qi_iy__more" href="./channel.html?type=tv">查看更多 →</a>
+          </div>
+          <div class="qi_iy__grid" data-grid="hot">
+            <article class="qi_iy__ad-card" data-title="双12特惠" data-heat="100" data-order="0">
+              <span class="qi_iy__ad-kicker">双12特惠</span>
+              <div>
+                <p class="qi_iy__ad-title">黄金年卡5.4折</p>
+                <p class="qi_iy__ad-sub">限时再赠15天</p>
+              </div>
+              <button class="qi_iy__ad-btn" type="button" data-toast="会员购买为演示功能，暂未接入支付">立即购买</button>
+            </article>
+            <article class="qi_iy__card" data-title="云初令" data-heat="100" data-order="1">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E4%BA%91%E5%88%9D%E4%BB%A4" data-detail="true" aria-label="云初令">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-026.jpg" alt="云初令" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--vip">VIP</span>
+                  <span class="qi_iy__rating">9.0</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">云初令</h3>
+                <p class="qi_iy__card-desc">云初规矩立住掌家不烧心</p>
+                <p class="qi_iy__card-tags">古装 · 爱情 · 复仇</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="欢迎来龙餐馆" data-heat="99" data-order="2">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E6%AC%A2%E8%BF%8E%E6%9D%A5%E9%BE%99%E9%A4%90%E9%A6%86" data-detail="true" aria-label="欢迎来龙餐馆">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/mini-016.jpg" alt="欢迎来龙餐馆" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--free">限免14-16集</span>
+                  <span class="qi_iy__rating">9.2</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">欢迎来龙餐馆</h3>
+                <p class="qi_iy__card-desc">沈腾异国开店笑料百出</p>
+                <p class="qi_iy__card-tags">喜剧 · 美食</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="两京十五日" data-heat="98" data-order="3">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E4%B8%A4%E4%BA%AC%E5%8D%81%E4%BA%94%E6%97%A5" data-detail="true" aria-label="两京十五日">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/mini-017.jpg" alt="两京十五日" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--free">限免44-46集</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">两京十五日</h3>
+                <p class="qi_iy__card-desc">悬疑冒险水路剧</p>
+                <p class="qi_iy__card-tags">悬疑 · 冒险</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="伟大的长征" data-heat="96" data-order="4">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E4%BC%9F%E5%A4%A7%E7%9A%84%E9%95%BF%E5%BE%81" data-detail="true" aria-label="伟大的长征">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/mini-018.jpg" alt="伟大的长征" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--free">限免第8集</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">伟大的长征</h3>
+                <p class="qi_iy__card-desc">万里远征谱史诗</p>
+                <p class="qi_iy__card-tags">历史 · 战争</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="风生水起" data-heat="95" data-order="5">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E9%A3%8E%E7%94%9F%E6%B0%B4%E8%B5%B7" data-detail="true" aria-label="风生水起">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/mini-019.jpg" alt="风生水起" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--free">13集全</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">风生水起</h3>
+                <p class="qi_iy__card-desc">猎奇罪案，连环迷局</p>
+                <p class="qi_iy__card-tags">悬疑 · 罪案</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="海绵宝宝 第15季" data-heat="92" data-order="6">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E6%B5%B7%E7%BB%B5%E5%AE%9D%E5%AE%9D%20%E7%AC%AC15%E5%AD%A3" data-detail="true" aria-label="海绵宝宝 第15季">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-020.jpg" alt="海绵宝宝 第15季" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--free">13集全</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">海绵宝宝 第15季</h3>
+                <p class="qi_iy__card-desc">海底老友趣事再启</p>
+                <p class="qi_iy__card-tags">少儿 · 动画</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="狂飙" data-heat="94" data-order="7">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E7%8B%82%E9%A3%99" data-detail="true" aria-label="狂飙">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-039.jpg" alt="狂飙" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--vip">VIP</span>
+                  <span class="qi_iy__rating">9.1</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">狂飙</h3>
+                <p class="qi_iy__card-desc">扫黑除恶维护正义</p>
+                <p class="qi_iy__card-tags">刑侦 · 罪案</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="莲花楼" data-heat="90" data-order="8">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E8%8E%B2%E8%8A%B1%E6%A5%BC" data-detail="true" aria-label="莲花楼">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-032.jpg" alt="莲花楼" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--solo">独播</span>
+                  <span class="qi_iy__rating">8.8</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">莲花楼</h3>
+                <p class="qi_iy__card-desc">莲花千万套，开锁有一套</p>
+                <p class="qi_iy__card-tags">武侠 · 悬疑</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="西游记" data-heat="89" data-order="9">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E8%A5%BF%E6%B8%B8%E8%AE%B0" data-detail="true" aria-label="西游记">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-030.jpg" alt="西游记" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--free">全40集</span>
+                  <span class="qi_iy__rating">9.0</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">西游记</h3>
+                <p class="qi_iy__card-desc">六小龄童马德华经典</p>
+                <p class="qi_iy__card-tags">古装 · 神话</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="疯狂动物城2" data-heat="93" data-order="10">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E7%96%AF%E7%8B%82%E5%8A%A8%E7%89%A9%E5%9F%8E2" data-detail="true" aria-label="疯狂动物城2">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-031.jpg" alt="疯狂动物城2" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--vip">VIP</span>
+                  <span class="qi_iy__rating">9.0</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">疯狂动物城2</h3>
+                <p class="qi_iy__card-desc">狐兔默契升级高甜撒糖</p>
+                <p class="qi_iy__card-tags">动画 · 冒险</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="来战" data-heat="88" data-order="11">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E6%9D%A5%E6%88%98" data-detail="true" aria-label="来战">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-045.jpg" alt="来战" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--new">即将上线</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">来战</h3>
+                <p class="qi_iy__card-desc">鞠婧祎 / 张云龙</p>
+                <p class="qi_iy__card-tags">古装 · 爱情</p>
+              </a>
+            </article></div>
+        </section>
+
+        <section class="qi_iy__section" id="movie">
+          <div class="qi_iy__section-head">
+            <h2 class="qi_iy__section-heading">电影<span class="qi_iy__section-note">院线新片 · 经典佳片</span></h2>
+
+
+            <a class="qi_iy__more" href="./channel.html?type=movie">查看更多 →</a>
+          </div>
+          <div class="qi_iy__grid">
+            <article class="qi_iy__card" data-title="疯狂动物城2" data-heat="98" data-order="1">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E7%96%AF%E7%8B%82%E5%8A%A8%E7%89%A9%E5%9F%8E2" data-detail="true" aria-label="疯狂动物城2">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-031.jpg" alt="疯狂动物城2" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--vip">VIP</span>
+                  <span class="qi_iy__rating">9.0</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">疯狂动物城2</h3>
+                <p class="qi_iy__card-desc">狐兔默契升级高甜撒糖</p>
+                <p class="qi_iy__card-tags">动画 · 冒险</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="731" data-heat="95" data-order="2">
+              <a class="qi_iy__card-link" href="./detail.html?title=731" data-detail="true" aria-label="731">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-035.jpg" alt="731" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--vip">VIP</span>
+                  <span class="qi_iy__rating">7.8</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">731</h3>
+                <p class="qi_iy__card-desc">姜武王志文绝境求生</p>
+                <p class="qi_iy__card-tags">历史 · 战争</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="来战" data-heat="93" data-order="3">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E6%9D%A5%E6%88%98" data-detail="true" aria-label="来战">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-045.jpg" alt="来战" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--new">即将上线</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">来战</h3>
+                <p class="qi_iy__card-desc">鞠婧祎 / 张云龙</p>
+                <p class="qi_iy__card-tags">古装 · 爱情</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="茶啊二中" data-heat="90" data-order="4">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E8%8C%B6%E5%95%8A%E4%BA%8C%E4%B8%AD" data-detail="true" aria-label="茶啊二中">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-036.jpg" alt="茶啊二中" width="525" height="294" loading="lazy" />
+
+                  <span class="qi_iy__rating">8.2</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">茶啊二中</h3>
+                <p class="qi_iy__card-desc">还原真实奇幻的校园生活</p>
+                <p class="qi_iy__card-tags">校园 · 喜剧</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="折月亮" data-heat="88" data-order="5">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E6%8A%98%E6%9C%88%E4%BA%AE" data-detail="true" aria-label="折月亮">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-038.jpg" alt="折月亮" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--solo">独播</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">折月亮</h3>
+                <p class="qi_iy__card-desc">原来人间也有月亮</p>
+                <p class="qi_iy__card-tags">都市 · 爱情</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="西游记" data-heat="86" data-order="6">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E8%A5%BF%E6%B8%B8%E8%AE%B0" data-detail="true" aria-label="西游记">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-030.jpg" alt="西游记" width="525" height="294" loading="lazy" />
+
+                  <span class="qi_iy__rating">9.0</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">西游记</h3>
+                <p class="qi_iy__card-desc">六小龄童马德华经典</p>
+                <p class="qi_iy__card-tags">古装 · 神话</p>
+              </a>
+            </article></div>
+        </section>
+
+        <section class="qi_iy__section" id="variety">
+          <div class="qi_iy__section-head">
+            <h2 class="qi_iy__section-heading">综艺<span class="qi_iy__section-note">热门综艺 · 每周更新</span></h2>
+
+
+            <a class="qi_iy__more" href="./channel.html?type=variety">查看更多 →</a>
+          </div>
+          <div class="qi_iy__grid">
+            <article class="qi_iy__card" data-title="奔跑吧·大湾区篇" data-heat="96" data-order="1">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E5%A5%94%E8%B7%91%E5%90%A7%C2%B7%E5%A4%A7%E6%B9%BE%E5%8C%BA%E7%AF%87" data-detail="true" aria-label="奔跑吧·大湾区篇">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-043.jpg" alt="奔跑吧·大湾区篇" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--free">12-08期</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">奔跑吧·大湾区篇</h3>
+                <p class="qi_iy__card-desc">范丞丞张真源秀最强大脑</p>
+                <p class="qi_iy__card-tags">真人秀 · 竞技</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="宇宙闪烁请注意第2季" data-heat="94" data-order="2">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E5%AE%87%E5%AE%99%E9%97%AA%E7%83%81%E8%AF%B7%E6%B3%A8%E6%84%8F%E7%AC%AC2%E5%AD%A3" data-detail="true" aria-label="宇宙闪烁请注意第2季">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-022.jpg" alt="宇宙闪烁请注意第2季" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--new">新</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">宇宙闪烁请注意第2季</h3>
+                <p class="qi_iy__card-desc">宇宙爆闪团爆笑回归</p>
+                <p class="qi_iy__card-tags">真人秀 · 喜剧</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="国家宝藏" data-heat="90" data-order="3">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E5%9B%BD%E5%AE%B6%E5%AE%9D%E8%97%8F" data-detail="true" aria-label="国家宝藏">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-037.jpg" alt="国家宝藏" width="525" height="294" loading="lazy" />
+
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">国家宝藏</h3>
+                <p class="qi_iy__card-desc">一眼千年，文物活起来</p>
+                <p class="qi_iy__card-tags">文化 · 真人秀</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="小厨喵餐车 去旅行" data-heat="88" data-order="4">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E5%B0%8F%E5%8E%A8%E5%96%B5%E9%A4%90%E8%BD%A6%20%E5%8E%BB%E6%97%85%E8%A1%8C" data-detail="true" aria-label="小厨喵餐车 去旅行">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-024.jpg" alt="小厨喵餐车 去旅行" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--free">20集全</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">小厨喵餐车 去旅行</h3>
+                <p class="qi_iy__card-desc">跟着小厨喵吃遍中国</p>
+                <p class="qi_iy__card-tags">美食 · 少儿</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="什么意思夫妇" data-heat="86" data-order="5">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D%E5%A4%AB%E5%A6%87" data-detail="true" aria-label="什么意思夫妇">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/mini-shenme.jpg" alt="什么意思夫妇" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--new">新</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">什么意思夫妇</h3>
+                <p class="qi_iy__card-desc">都市夫妻爆笑日常</p>
+                <p class="qi_iy__card-tags">喜剧 · 真人秀</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="欢迎来龙餐馆" data-heat="84" data-order="6">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E6%AC%A2%E8%BF%8E%E6%9D%A5%E9%BE%99%E9%A4%90%E9%A6%86" data-detail="true" aria-label="欢迎来龙餐馆">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/mini-016.jpg" alt="欢迎来龙餐馆" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--free">限免</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">欢迎来龙餐馆</h3>
+                <p class="qi_iy__card-desc">沈腾异国开店笑料百出</p>
+                <p class="qi_iy__card-tags">美食 · 喜剧</p>
+              </a>
+            </article></div>
+        </section>
+
+        <section class="qi_iy__section" id="anime">
+          <div class="qi_iy__section-head">
+            <h2 class="qi_iy__section-heading">动漫<span class="qi_iy__section-note">国漫 · 日漫 · 动画电影</span></h2>
+
+
+            <a class="qi_iy__more" href="./channel.html?type=anime">查看更多 →</a>
+          </div>
+          <div class="qi_iy__grid">
+            <article class="qi_iy__card" data-title="疯狂动物城2" data-heat="97" data-order="1">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E7%96%AF%E7%8B%82%E5%8A%A8%E7%89%A9%E5%9F%8E2" data-detail="true" aria-label="疯狂动物城2">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-031.jpg" alt="疯狂动物城2" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--vip">VIP</span>
+                  <span class="qi_iy__rating">9.0</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">疯狂动物城2</h3>
+                <p class="qi_iy__card-desc">狐兔默契升级高甜撒糖</p>
+                <p class="qi_iy__card-tags">动画 · 冒险</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="海绵宝宝 第15季" data-heat="95" data-order="2">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E6%B5%B7%E7%BB%B5%E5%AE%9D%E5%AE%9D%20%E7%AC%AC15%E5%AD%A3" data-detail="true" aria-label="海绵宝宝 第15季">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-020.jpg" alt="海绵宝宝 第15季" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--free">13集全</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">海绵宝宝 第15季</h3>
+                <p class="qi_iy__card-desc">海底老友趣事再启</p>
+                <p class="qi_iy__card-tags">少儿 · 动画</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="小厨喵餐车 去旅行" data-heat="92" data-order="3">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E5%B0%8F%E5%8E%A8%E5%96%B5%E9%A4%90%E8%BD%A6%20%E5%8E%BB%E6%97%85%E8%A1%8C" data-detail="true" aria-label="小厨喵餐车 去旅行">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-024.jpg" alt="小厨喵餐车 去旅行" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--free">20集全</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">小厨喵餐车 去旅行</h3>
+                <p class="qi_iy__card-desc">跟着小厨喵吃遍中国</p>
+                <p class="qi_iy__card-tags">美食 · 少儿</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="西游记" data-heat="90" data-order="4">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E8%A5%BF%E6%B8%B8%E8%AE%B0" data-detail="true" aria-label="西游记">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-030.jpg" alt="西游记" width="525" height="294" loading="lazy" />
+
+                  <span class="qi_iy__rating">9.0</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">西游记</h3>
+                <p class="qi_iy__card-desc">六小龄童马德华经典</p>
+                <p class="qi_iy__card-tags">古装 · 神话</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="齐天大圣" data-heat="87" data-order="5">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E9%BD%90%E5%A4%A9%E5%A4%A7%E5%9C%A3" data-detail="true" aria-label="齐天大圣">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-040.jpg" alt="齐天大圣" width="525" height="294" loading="lazy" />
+
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">齐天大圣</h3>
+                <p class="qi_iy__card-desc">齐天大圣大闹天宫</p>
+                <p class="qi_iy__card-tags">神话 · 动画</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="斗罗大陆" data-heat="85" data-order="6">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E6%96%97%E7%BD%97%E5%A4%A7%E9%99%86" data-detail="true" aria-label="斗罗大陆">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/hero-03.jpg" alt="斗罗大陆" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--solo">独播</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">斗罗大陆</h3>
+                <p class="qi_iy__card-desc">热血魂师，燃战大陆</p>
+                <p class="qi_iy__card-tags">热血 · 玄幻</p>
+              </a>
+            </article></div>
+        </section>
+
+        <section class="qi_iy__section" id="kids">
+          <div class="qi_iy__section-head">
+            <h2 class="qi_iy__section-heading">少儿<span class="qi_iy__section-note">亲子陪伴 · 快乐成长</span></h2>
+
+
+            <a class="qi_iy__more" href="./channel.html?type=kids">查看更多 →</a>
+          </div>
+          <div class="qi_iy__grid">
+            <article class="qi_iy__card" data-title="海绵宝宝 第15季" data-heat="96" data-order="1">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E6%B5%B7%E7%BB%B5%E5%AE%9D%E5%AE%9D%20%E7%AC%AC15%E5%AD%A3" data-detail="true" aria-label="海绵宝宝 第15季">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-020.jpg" alt="海绵宝宝 第15季" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--free">13集全</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">海绵宝宝 第15季</h3>
+                <p class="qi_iy__card-desc">海底老友趣事再启</p>
+                <p class="qi_iy__card-tags">少儿 · 动画</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="小厨喵餐车 去旅行" data-heat="93" data-order="2">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E5%B0%8F%E5%8E%A8%E5%96%B5%E9%A4%90%E8%BD%A6%20%E5%8E%BB%E6%97%85%E8%A1%8C" data-detail="true" aria-label="小厨喵餐车 去旅行">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-024.jpg" alt="小厨喵餐车 去旅行" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--free">20集全</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">小厨喵餐车 去旅行</h3>
+                <p class="qi_iy__card-desc">跟着小厨喵吃遍中国</p>
+                <p class="qi_iy__card-tags">美食 · 少儿</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="茶啊二中" data-heat="90" data-order="3">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E8%8C%B6%E5%95%8A%E4%BA%8C%E4%B8%AD" data-detail="true" aria-label="茶啊二中">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-036.jpg" alt="茶啊二中" width="525" height="294" loading="lazy" />
+
+                  <span class="qi_iy__rating">8.2</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">茶啊二中</h3>
+                <p class="qi_iy__card-desc">还原真实奇幻的校园生活</p>
+                <p class="qi_iy__card-tags">校园 · 喜剧</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="疯狂动物城2" data-heat="88" data-order="4">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E7%96%AF%E7%8B%82%E5%8A%A8%E7%89%A9%E5%9F%8E2" data-detail="true" aria-label="疯狂动物城2">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-031.jpg" alt="疯狂动物城2" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--vip">VIP</span>
+                  <span class="qi_iy__rating">9.0</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">疯狂动物城2</h3>
+                <p class="qi_iy__card-desc">狐兔默契升级高甜撒糖</p>
+                <p class="qi_iy__card-tags">动画 · 冒险</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="西游记" data-heat="86" data-order="5">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E8%A5%BF%E6%B8%B8%E8%AE%B0" data-detail="true" aria-label="西游记">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-030.jpg" alt="西游记" width="525" height="294" loading="lazy" />
+
+                  <span class="qi_iy__rating">9.0</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">西游记</h3>
+                <p class="qi_iy__card-desc">六小龄童马德华经典</p>
+                <p class="qi_iy__card-tags">古装 · 神话</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="齐天大圣" data-heat="84" data-order="6">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E9%BD%90%E5%A4%A9%E5%A4%A7%E5%9C%A3" data-detail="true" aria-label="齐天大圣">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-040.jpg" alt="齐天大圣" width="525" height="294" loading="lazy" />
+
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">齐天大圣</h3>
+                <p class="qi_iy__card-desc">齐天大圣大闹天宫</p>
+                <p class="qi_iy__card-tags">神话 · 动画</p>
+              </a>
+            </article></div>
+        </section>
+
+        <section class="qi_iy__section" id="doc">
+          <div class="qi_iy__section-head">
+            <h2 class="qi_iy__section-heading">纪录片<span class="qi_iy__section-note">真实记录 · 人文自然</span></h2>
+
+
+            <a class="qi_iy__more" href="./channel.html?type=doc">查看更多 →</a>
+          </div>
+          <div class="qi_iy__grid">
+            <article class="qi_iy__card" data-title="伟大的长征" data-heat="95" data-order="1">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E4%BC%9F%E5%A4%A7%E7%9A%84%E9%95%BF%E5%BE%81" data-detail="true" aria-label="伟大的长征">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/mini-018.jpg" alt="伟大的长征" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--free">限免第8集</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">伟大的长征</h3>
+                <p class="qi_iy__card-desc">万里远征谱史诗</p>
+                <p class="qi_iy__card-tags">历史 · 战争</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="跨过鸭绿江" data-heat="92" data-order="2">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E8%B7%A8%E8%BF%87%E9%B8%AD%E7%BB%BF%E6%B1%9F" data-detail="true" aria-label="跨过鸭绿江">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-035.jpg" alt="跨过鸭绿江" width="525" height="294" loading="lazy" />
+
+                  <span class="qi_iy__rating">8.5</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">跨过鸭绿江</h3>
+                <p class="qi_iy__card-desc">志愿军的英勇事迹</p>
+                <p class="qi_iy__card-tags">历史 · 战争</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="国宝档案" data-heat="89" data-order="3">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E5%9B%BD%E5%AE%9D%E6%A1%A3%E6%A1%88" data-detail="true" aria-label="国宝档案">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-023.jpg" alt="国宝档案" width="525" height="294" loading="lazy" />
+
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">国宝档案</h3>
+                <p class="qi_iy__card-desc">国宝背后的文明密码</p>
+                <p class="qi_iy__card-tags">文化 · 历史</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="人世间" data-heat="87" data-order="4">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E4%BA%BA%E4%B8%96%E9%97%B4" data-detail="true" aria-label="人世间">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-025.jpg" alt="人世间" width="525" height="294" loading="lazy" />
+
+                  <span class="qi_iy__rating">9.0</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">人世间</h3>
+                <p class="qi_iy__card-desc">五十年中国百姓生活史</p>
+                <p class="qi_iy__card-tags">社会 · 人文</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="中国通史" data-heat="85" data-order="5">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E4%B8%AD%E5%9B%BD%E9%80%9A%E5%8F%B2" data-detail="true" aria-label="中国通史">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-037.jpg" alt="中国通史" width="525" height="294" loading="lazy" />
+
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">中国通史</h3>
+                <p class="qi_iy__card-desc">从远古到近代的文明长卷</p>
+                <p class="qi_iy__card-tags">历史 · 文化</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="地球脉动" data-heat="83" data-order="6">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E5%9C%B0%E7%90%83%E8%84%89%E5%8A%A8" data-detail="true" aria-label="地球脉动">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-021.jpg" alt="地球脉动" width="525" height="294" loading="lazy" />
+
+                  <span class="qi_iy__rating">9.6</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">地球脉动</h3>
+                <p class="qi_iy__card-desc">探索地球每个角落的生命</p>
+                <p class="qi_iy__card-tags">自然 · 生态</p>
+              </a>
+            </article></div>
+        </section>
+
+        <section class="qi_iy__section" id="guess">
+          <div class="qi_iy__section-head">
+            <h2 class="qi_iy__section-heading">猜你喜欢<span class="qi_iy__section-note">根据你的观看偏好推荐</span></h2>
+
+
+            <a class="qi_iy__more" href="./channel.html?type=guess">查看更多 →</a>
+          </div>
+          <div class="qi_iy__grid">
+            <article class="qi_iy__card" data-title="赴山海" data-heat="94" data-order="1">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E8%B5%B4%E5%B1%B1%E6%B5%B7" data-detail="true" aria-label="赴山海">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-045.jpg" alt="赴山海" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--solo">独播</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">赴山海</h3>
+                <p class="qi_iy__card-desc">萧秋水用命揭露恶人身份</p>
+                <p class="qi_iy__card-tags">武侠 · 古装</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="疯狂动物城2" data-heat="92" data-order="2">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E7%96%AF%E7%8B%82%E5%8A%A8%E7%89%A9%E5%9F%8E2" data-detail="true" aria-label="疯狂动物城2">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-031.jpg" alt="疯狂动物城2" width="525" height="294" loading="lazy" />
+
+                  <span class="qi_iy__rating">9.0</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">疯狂动物城2</h3>
+                <p class="qi_iy__card-desc">狐兔默契升级高甜撒糖</p>
+                <p class="qi_iy__card-tags">动画 · 冒险</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="西游记" data-heat="90" data-order="3">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E8%A5%BF%E6%B8%B8%E8%AE%B0" data-detail="true" aria-label="西游记">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-030.jpg" alt="西游记" width="525" height="294" loading="lazy" />
+
+                  <span class="qi_iy__rating">9.0</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">西游记</h3>
+                <p class="qi_iy__card-desc">六小龄童马德华经典</p>
+                <p class="qi_iy__card-tags">古装 · 神话</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="狂飙" data-heat="88" data-order="4">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E7%8B%82%E9%A3%99" data-detail="true" aria-label="狂飙">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-039.jpg" alt="狂飙" width="525" height="294" loading="lazy" />
+
+                  <span class="qi_iy__rating">9.1</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">狂飙</h3>
+                <p class="qi_iy__card-desc">扫黑除恶维护正义</p>
+                <p class="qi_iy__card-tags">刑侦 · 罪案</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="莲花楼" data-heat="86" data-order="5">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E8%8E%B2%E8%8A%B1%E6%A5%BC" data-detail="true" aria-label="莲花楼">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-032.jpg" alt="莲花楼" width="525" height="294" loading="lazy" />
+
+                  <span class="qi_iy__rating">8.8</span>
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">莲花楼</h3>
+                <p class="qi_iy__card-desc">莲花千万套，开锁有一套</p>
+                <p class="qi_iy__card-tags">武侠 · 悬疑</p>
+              </a>
+            </article>
+            <article class="qi_iy__card" data-title="折月亮" data-heat="84" data-order="6">
+              <a class="qi_iy__card-link" href="./detail.html?title=%E6%8A%98%E6%9C%88%E4%BA%AE" data-detail="true" aria-label="折月亮">
+                <div class="qi_iy__card-media">
+                  <img src="./images/iqiyi/card-038.jpg" alt="折月亮" width="525" height="294" loading="lazy" />
+                  <span class="qi_iy__badge qi_iy__badge--solo">独播</span>
+
+                  <span class="qi_iy__card-hover"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_play"></use></svg> 立即播放</span>
+                </div>
+                <h3 class="qi_iy__card-title">折月亮</h3>
+                <p class="qi_iy__card-desc">原来人间也有月亮</p>
+                <p class="qi_iy__card-tags">都市 · 爱情</p>
+              </a>
+            </article></div>
+        </section>
+
+        <section class="qi_iy__section" id="trailer">
+          <div class="qi_iy__section-head">
+            <h2 class="qi_iy__section-heading">新片预告 <span class="qi_iy__section-note">明日 12:00 上线</span></h2>
+            <a class="qi_iy__more" href="#trailer" data-toast="更多预告片为演示内容">更多预告片 →</a>
+          </div>
+          <div class="qi_iy__trailer-grid">
+            <a class="qi_iy__trailer-card" href="./detail.html?title=%E5%AE%87%E5%AE%99%E9%97%AA%E7%83%81%E8%AF%B7%E6%B3%A8%E6%84%8F%E7%AC%AC2%E5%AD%A3">
+              <img src="./images/iqiyi/card-043.jpg" alt="宇宙闪烁请注意第2季" width="525" height="294" loading="lazy" />
+              <span class="qi_iy__trailer-shade"></span>
+              <span class="qi_iy__trailer-copy">
+                <span class="qi_iy__trailer-date">明日 12:00 上线</span>
+                <span class="qi_iy__trailer-title">宇宙闪烁请注意第2季</span>
+                <span class="qi_iy__trailer-sub">宇宙爆闪团爆笑回归</span>
+              </span>
+            </a>
+            <a class="qi_iy__trailer-card" href="./detail.html?title=%E6%9D%A5%E6%88%98">
+              <img src="./images/iqiyi/card-045.jpg" alt="来战" width="525" height="294" loading="lazy" />
+              <span class="qi_iy__trailer-shade"></span>
+              <span class="qi_iy__trailer-copy">
+                <span class="qi_iy__trailer-date">即将上线</span>
+                <span class="qi_iy__trailer-title">来战</span>
+                <span class="qi_iy__trailer-sub">鞠婧祎 / 张云龙</span>
+              </span>
+            </a>
+            <a class="qi_iy__trailer-card" href="./detail.html?title=%E9%A3%8E%E7%94%9F%E6%B0%B4%E8%B5%B7">
+              <img src="./images/iqiyi/mini-019.jpg" alt="风生水起" width="525" height="294" loading="lazy" />
+              <span class="qi_iy__trailer-shade"></span>
+              <span class="qi_iy__trailer-copy">
+                <span class="qi_iy__trailer-date">限免第8集</span>
+                <span class="qi_iy__trailer-title">风生水起</span>
+                <span class="qi_iy__trailer-sub">猎奇罪案，连环迷局</span>
+              </span>
+            </a>
+            <a class="qi_iy__trailer-card" href="./detail.html?title=%E4%BA%91%E5%88%9D%E4%BB%A4">
+              <img src="./images/iqiyi/mini-yun-chuling.jpg" alt="云初令" width="525" height="294" loading="lazy" />
+              <span class="qi_iy__trailer-shade"></span>
+              <span class="qi_iy__trailer-copy">
+                <span class="qi_iy__trailer-date">限免第3集</span>
+                <span class="qi_iy__trailer-title">云初令</span>
+                <span class="qi_iy__trailer-sub">云初规矩立住掌家不烧心</span>
+              </span>
+            </a></div>
+        </section>
+
+        <section class="qi_iy__section" id="rank">
+          <div class="qi_iy__section-head">
+            <h2 class="qi_iy__section-heading">风云榜 <span class="qi_iy__section-note">每 10 分钟更新</span></h2>
+            <a class="qi_iy__more" href="#rank" data-toast="完整榜单为演示内容">查看完整榜单 →</a>
+          </div>
+          <div class="qi_iy__rank-grid">
+            <div class="qi_iy__rank-panel">
+              <div class="qi_iy__rank-head"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_fire"></use></svg> 热播榜 <a href="#rank" data-toast="更多榜单为演示内容">更多</a></div>
+
+              <div class="qi_iy__rank-row">
+                <span class="qi_iy__rank-no">1</span>
+                <span class="qi_iy__rank-name">云初令</span>
+                <span class="qi_iy__rank-meta">古装 · 爱情</span>
+                <span class="qi_iy__rank-heat">1.2 亿</span>
+              </div>
+              <div class="qi_iy__rank-row">
+                <span class="qi_iy__rank-no">2</span>
+                <span class="qi_iy__rank-name">什么意思夫妇</span>
+                <span class="qi_iy__rank-meta">都市 · 喜剧</span>
+                <span class="qi_iy__rank-heat">9864 万</span>
+              </div>
+              <div class="qi_iy__rank-row">
+                <span class="qi_iy__rank-no">3</span>
+                <span class="qi_iy__rank-name">两京十五日</span>
+                <span class="qi_iy__rank-meta">悬疑 · 冒险</span>
+                <span class="qi_iy__rank-heat">8721 万</span>
+              </div>
+              <div class="qi_iy__rank-row">
+                <span class="qi_iy__rank-no">4</span>
+                <span class="qi_iy__rank-name">伟大的长征</span>
+                <span class="qi_iy__rank-meta">历史 · 战争</span>
+                <span class="qi_iy__rank-heat">7602 万</span>
+              </div>
+              <div class="qi_iy__rank-row">
+                <span class="qi_iy__rank-no">5</span>
+                <span class="qi_iy__rank-name">风生水起</span>
+                <span class="qi_iy__rank-meta">悬疑 · 罪案</span>
+                <span class="qi_iy__rank-heat">6543 万</span>
+              </div>
+            </div>
+            <div class="qi_iy__rank-panel">
+              <div class="qi_iy__rank-head"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_trophy"></use></svg> 飙升榜 <a href="#rank" data-toast="更多榜单为演示内容">更多</a></div>
+
+              <div class="qi_iy__rank-row">
+                <span class="qi_iy__rank-no">1</span>
+                <span class="qi_iy__rank-name">海绵宝宝 第15季</span>
+                <span class="qi_iy__rank-meta">少儿 · 动画</span>
+                <span class="qi_iy__rank-up">+398%</span>
+              </div>
+              <div class="qi_iy__rank-row">
+                <span class="qi_iy__rank-no">2</span>
+                <span class="qi_iy__rank-name">欢迎来龙餐馆</span>
+                <span class="qi_iy__rank-meta">喜剧 · 美食</span>
+                <span class="qi_iy__rank-up">+312%</span>
+              </div>
+              <div class="qi_iy__rank-row">
+                <span class="qi_iy__rank-no">3</span>
+                <span class="qi_iy__rank-name">疯狂动物城2</span>
+                <span class="qi_iy__rank-meta">动画 · 冒险</span>
+                <span class="qi_iy__rank-up">+276%</span>
+              </div>
+              <div class="qi_iy__rank-row">
+                <span class="qi_iy__rank-no">4</span>
+                <span class="qi_iy__rank-name">狂飙</span>
+                <span class="qi_iy__rank-meta">刑侦 · 罪案</span>
+                <span class="qi_iy__rank-up">+241%</span>
+              </div>
+              <div class="qi_iy__rank-row">
+                <span class="qi_iy__rank-no">5</span>
+                <span class="qi_iy__rank-name">折月亮</span>
+                <span class="qi_iy__rank-meta">都市 · 爱情</span>
+                <span class="qi_iy__rank-up">+198%</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="qi_iy__footer">
+        <div class="qi_iy__footer-links"><a href="#" data-toast="关于我们为演示链接">关于我们</a><a href="#" data-toast="联系方式为演示链接">联系方式</a><a href="#" data-toast="用户协议为演示链接">用户协议</a><a href="#" data-toast="隐私政策为演示链接">隐私政策</a><a href="#" data-toast="版权投诉为演示链接">版权投诉</a><a href="#" data-toast="帮助反馈为演示链接">帮助反馈</a><a href="#" data-toast="公司介绍为演示链接">公司介绍</a><a href="#" data-toast="爱奇艺号为演示链接">爱奇艺号</a><a href="#" data-toast="创作者服务为演示链接">创作者服务</a><a href="#" data-toast="会员/广告业务合作为演示链接">会员/广告业务合作</a><a href="#" data-toast="体验业务合作为演示链接">体验业务合作</a></div>
+        <div class="qi_iy__footer-course">
+          <strong>课程实验入口：</strong>
+          <a href="./qi_project.html">项目说明</a>
+          <a href="./news.html">科技新闻</a>
+          <a href="./reviews.html">商业评论分析</a>
+          <a href="./recognition.html">图像 / 语音识别</a>
+          <a href="./chat.html">AI 聊天</a>
+          <a href="./admin.html">管理后台</a>
+          <a href="./database.html">数据库测试</a>
+          <a href="./qi_login.html">登录</a>
+          <a href="./qi_register.html">注册</a>
+        </div>
+        <p class="qi_iy__copyright">
+          Copyright © 2026 iQIYI All Rights Reserved · 课程项目 · 齐元铭 24001010416<br />
+          本项目为《高级网页设计 I》课程作业，页面内容与海报仅用于学习演示。
+        </p>
+      </footer>
+    </main>
+
+    <nav class="qi_iy__mobile-tabbar" aria-label="移动端导航">
+      <a class="qi_iy__mobile-tab qi_iy__is-active" href="./index.html"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_home"></use></svg> 首页</a>
+      <button class="qi_iy__mobile-tab" type="button" data-action="channels"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_grid"></use></svg> 频道</button>
+      <button class="qi_iy__mobile-tab" type="button" data-toast="会员中心为演示功能"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_crown"></use></svg> 会员</button>
+      <a class="qi_iy__mobile-tab" href="./profile.html"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_user"></use></svg> 我的</a>
+    </nav>
+
+    <div class="qi_iy__modal" id="qi_iy_channels" hidden>
+      <div class="qi_iy__modal-panel" role="dialog" aria-modal="true" aria-labelledby="qi_iy_channels_title">
+        <div class="qi_iy__modal-head">
+          <h2 class="qi_iy__modal-title" id="qi_iy_channels_title">全部频道</h2>
+          <button class="qi_iy__modal-close" type="button" aria-label="关闭"><svg class="qi_iy__icon" aria-hidden="true"><use href="#qi_i_close"></use></svg></button>
+        </div>
+        <div class="qi_iy__modal-body">
+          <p class="qi_iy__modal-subtitle">频道</p>
+          <div class="qi_iy__channel-grid"><button class="qi_iy__channel-link" type="button" data-toast="电视剧频道为演示内容">电视剧</button><button class="qi_iy__channel-link" type="button" data-toast="电影频道为演示内容">电影</button><button class="qi_iy__channel-link" type="button" data-toast="综艺频道为演示内容">综艺</button><button class="qi_iy__channel-link" type="button" data-toast="动漫频道为演示内容">动漫</button><button class="qi_iy__channel-link" type="button" data-toast="少儿频道为演示内容">少儿</button><button class="qi_iy__channel-link" type="button" data-toast="纪录片频道为演示内容">纪录片</button><button class="qi_iy__channel-link" type="button" data-toast="游戏频道为演示内容">游戏</button><button class="qi_iy__channel-link" type="button" data-toast="体育频道为演示内容">体育</button><button class="qi_iy__channel-link" type="button" data-toast="直播频道为演示内容">直播</button><button class="qi_iy__channel-link" type="button" data-toast="知识频道为演示内容">知识</button><button class="qi_iy__channel-link" type="button" data-toast="风云榜频道为演示内容">风云榜</button><button class="qi_iy__channel-link" type="button" data-toast="新片预告频道为演示内容">新片预告</button><button class="qi_iy__channel-link" type="button" data-toast="微短剧频道为演示内容">微短剧</button><button class="qi_iy__channel-link" type="button" data-toast="漫剧频道为演示内容">漫剧</button><button class="qi_iy__channel-link" type="button" data-toast="小说频道为演示内容">小说</button><button class="qi_iy__channel-link" type="button" data-toast="VR频道为演示内容">VR</button><button class="qi_iy__channel-link" type="button" data-toast="公益频道为演示内容">公益</button><button class="qi_iy__channel-link" type="button" data-toast="全部频道频道为演示内容">全部频道</button></div>
+          <p class="qi_iy__modal-subtitle">课程实验</p>
+          <div class="qi_iy__course-grid">
+            <a class="qi_iy__course-link" href="./index.html">爱奇艺首页</a>
+            <a class="qi_iy__course-link" href="./qi_project.html">项目说明</a>
+            <a class="qi_iy__course-link" href="./news.html">科技新闻</a>
+            <a class="qi_iy__course-link" href="./reviews.html">评论分析</a>
+            <a class="qi_iy__course-link" href="./recognition.html">图像 / 语音识别</a>
+            <a class="qi_iy__course-link" href="./chat.html">AI 聊天</a>
+            <a class="qi_iy__course-link" href="./admin.html">管理后台</a>
+            <a class="qi_iy__course-link" href="./database.html">数据库测试</a>
+            <a class="qi_iy__course-link" href="./qi_login.html">登录</a>
+            <a class="qi_iy__course-link" href="./qi_register.html">注册</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./js/qi_iqiyi.js"></script>
+  
+<script>
+if (location.hostname.endsWith("github.io")) {
+  var qiPagesNotice = document.createElement("div");
+  qiPagesNotice.textContent = "GitHub Pages 静态预览：首页、频道、详情可直接浏览；登录、AI 聊天、后台和新闻接口需在本地启动 Express 后端体验。";
+  qiPagesNotice.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99999;padding:10px 16px;background:#111;color:#fff;font:13px/1.5 'Microsoft YaHei',sans-serif;text-align:center;border-top:1px solid #2a2a2a";
+  document.body.appendChild(qiPagesNotice);
+}
+</script>
+</body>
+</html>
